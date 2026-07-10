@@ -1,0 +1,432 @@
+/* ==========================================================================
+   Tokens — paleta y tipografía (consistentes con el resto del manual)
+   ========================================================================== */
+:root {
+  --c100: #F5EDE9;
+  --c200: #EEDAD3;
+  --c300: #E9CDC4;
+  --c400: #E3C1B5;
+  --c500: #DDB4A6;
+  --tinta: #3A2E29;
+  --tinta-suave: #7A675F;
+  --fuente-display: Georgia, 'Times New Roman', serif;
+  --fuente-texto: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --fuente-utilitaria: 'Courier New', Courier, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--fuente-texto);
+  background-color: var(--c500);
+  margin: 0;
+  padding: 20px;
+  color: var(--tinta);
+}
+
+.contenedor {
+  max-width: 1400px;
+  margin: 0 auto;
+  background-color: #ffffff; /* corregido: era #000000, dejaba todo ilegible */
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Encabezado — marca a la izquierda, buscador a la derecha
+   ========================================================================== */
+header {
+  background-color: var(--c400);
+  padding: 22px 30px;
+  border-bottom: 1px solid var(--c300);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.titulo h1 {
+  margin: 0;
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  color: var(--tinta);
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+}
+
+.titulo h2 {
+  margin: 3px 0 0 0;
+  color: var(--tinta-suave);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.busqueda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  border: 1px solid var(--c300);
+  border-radius: 24px;
+  padding: 6px 8px 6px 16px;
+  min-width: 220px;
+  flex-shrink: 0;
+}
+
+.busqueda svg {
+  width: 15px;
+  height: 15px;
+  color: var(--tinta-suave);
+  flex-shrink: 0;
+}
+
+.busqueda input {
+  border: none;
+  outline: none;
+  padding: 6px 4px;
+  width: 200px;
+  font-family: var(--fuente-texto);
+  font-size: 0.92rem;
+  color: var(--tinta);
+  background: transparent;
+}
+
+.busqueda input::placeholder { color: var(--tinta-suave); }
+
+/* ==========================================================================
+   Layout principal
+   ========================================================================== */
+main {
+  display: flex;
+  background-color: #fff;
+  align-items: stretch;
+}
+
+/* ---- Índice lateral ---- */
+aside {
+  width: 320px;
+  flex-shrink: 0;
+  background-color: var(--c200);
+  padding: 28px 0 40px;
+  border-right: 1px solid var(--c300);
+}
+
+aside h3 {
+  margin: 0 0 16px;
+  padding: 0 24px;
+  font-family: var(--fuente-utilitaria);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+aside ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+aside > ul > li { border-bottom: 1px solid var(--c300); }
+aside > ul > li:last-child { border-bottom: none; }
+
+.modulo-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  color: var(--tinta) !important;
+  text-decoration: none;
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.modulo-num {
+  font-family: var(--fuente-utilitaria);
+  font-weight: 400;
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+}
+
+.chevron {
+  margin-left: auto;
+  width: 11px;
+  height: 11px;
+  color: var(--tinta-suave);
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+aside > ul > li.abierto .chevron { transform: rotate(180deg); }
+aside > ul > li.abierto > ul { display: block; }
+
+aside > ul > li > ul {
+  display: none;
+  list-style: none;
+  padding: 0 0 12px;
+  margin: 0;
+}
+
+aside > ul > li > ul li { margin: 0; }
+
+aside > ul > li > ul li a {
+  display: block;
+  padding: 7px 24px 7px 46px;
+  font-family: var(--fuente-texto);
+  font-weight: 400;
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+  text-decoration: none;
+}
+
+.sublink-pendiente {
+  display: block;
+  padding: 7px 24px 7px 46px;
+  font-family: var(--fuente-texto);
+  font-weight: 400;
+  font-size: 0.88rem;
+  color: var(--c400);
+  cursor: default;
+}
+
+aside > ul > li > ul li a:hover {
+  background-color: var(--c300);
+  color: var(--tinta);
+}
+
+aside > ul > li > ul li.activo a {
+  background-color: var(--c300);
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+/* Indicador de subítem con contenido ya escrito (detectado automáticamente:
+   aparece cuando el cuerpo del subítem no está vacío) */
+aside > ul > li > ul li.lleno a {
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+aside > ul > li > ul li.lleno a::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--c500);
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* ---- Contenido vacío (subítem aún sin escribir) ---- */
+.contenido-vacio {
+  min-height: 160px;
+}
+.contenido {
+  flex: 1;
+  padding: 44px 56px;
+  box-sizing: border-box;
+  max-width: 900px; /* medida de lectura cómoda, marco ampliado respecto al original */
+}
+
+.ruta {
+  font-family: var(--fuente-utilitaria);
+  font-size: 0.78rem;
+  color: var(--tinta-suave);
+  margin-bottom: 24px;
+}
+
+.modulo-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.modulo-encabezado .metafora {
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+
+.contenido h2 {
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  font-size: 1.55rem;
+  color: var(--tinta);
+  margin: 0 0 10px;
+}
+
+.contenido h3 {
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  font-size: 1.9rem;
+  color: var(--tinta);
+  margin: 0 0 22px;
+  padding-bottom: 16px;
+  border-bottom: 3px solid var(--c500);
+  display: inline-block;
+}
+
+.contenido p {
+  line-height: 1.7;
+  color: var(--tinta);
+  font-size: 1.02rem;
+  max-width: 68ch; /* ancho de línea legible, independiente del marco general */
+}
+
+.nota {
+  background-color: var(--c100);
+  border-left: 4px solid var(--c500);
+  padding: 16px 20px;
+  margin: 28px 0;
+  border-radius: 0 8px 8px 0;
+  max-width: 68ch;
+}
+
+.nota strong {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--fuente-utilitaria);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.nota p { margin: 0; color: var(--tinta); font-size: 0.95rem; max-width: none; }
+
+.navegacion {
+  margin-top: 32px;
+  display: flex;
+  gap: 10px;
+}
+
+.navegacion a {
+  padding: 9px 18px;
+  background-color: #ffffff;
+  border: 1px solid var(--c300);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--tinta);
+}
+
+.navegacion a:hover { background-color: var(--c100); }
+
+.boton-desactivado {
+  padding: 9px 18px;
+  border: 1px solid var(--c300);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+  opacity: 0.5;
+}
+
+.lista-relaciones {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  max-width: 68ch;
+}
+
+.lista-relaciones li {
+  padding: 10px 16px;
+  margin-bottom: 8px;
+  background-color: var(--c100);
+  border-radius: 8px;
+  font-size: 0.98rem;
+  color: var(--tinta);
+}
+
+.lista-relaciones strong { font-family: var(--fuente-display); font-weight: 600; }
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  max-width: 68ch;
+  aspect-ratio: 16 / 9;
+  margin: 24px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--c100);
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ==========================================================================
+   Contenedor de imagen (con pie de foto opcional)
+   ========================================================================== */
+.figura {
+  margin: 24px 0;
+  max-width: 68ch;
+}
+
+.figura img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--c300);
+}
+
+.figura figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Enlace a documento adjunto (PDF, Word, etc. — local o externo)
+   ========================================================================== */
+.enlace-archivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  margin: 12px 0;
+  background-color: var(--c100);
+  border: 1px solid var(--c300);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--tinta);
+  font-size: 0.94rem;
+}
+
+.enlace-archivo:hover {
+  background-color: var(--c200);
+  border-color: var(--c400);
+}
+
+.enlace-archivo svg {
+  width: 18px;
+  height: 18px;
+  color: var(--c500);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Pie de página
+   ========================================================================== */
+footer {
+  background-color: var(--c500);
+  color: #ffffff;
+  padding: 16px 30px;
+  text-align: center;
+  font-family: var(--fuente-utilitaria);
+  font-size: 0.8rem;
+}
+
+footer strong { font-weight: 600; }
