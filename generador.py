@@ -1318,7 +1318,7 @@ def render_index():
 
 <p>
 
-"Das Narrenschiff" es una "aplicación" para realizar actividades académicas de investigación tanto de forma lineal como relacional. Cada módulo del sistema se presenta bajo bajo una lógica formal - establecimiento, líneas de trabajo, proyectos y, otra, metafórica — nodos, flujos, trayectorias —. Esta ultima extiende la comprensión acerca de cómo se relaciona la información entre sí. La imagen 1 muestra la estructura organizacional del sistema: 
+"Das Narrenschiff" es una "aplicación" para realizar actividades académicas - investigación, docencia o extension - tanto de forma lineal como relacional. Cada módulo del sistema se presenta bajo bajo una lógica formal - establecimiento, líneas de trabajo, proyectos y, otra, metafórica — nodos, flujos, trayectorias —. Esta ultima extiende la comprensión acerca de cómo se relaciona la información entre sí. La imagen 1 muestra la estructura organizacional del sistema: 
             </p>
 <p>
 <div class="figura figcaption"><img src="Img/EstOrg.jpg" width="551" height="228" alt="organización y estructura del sistema"/>
