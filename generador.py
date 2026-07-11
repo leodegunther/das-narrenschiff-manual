@@ -95,6 +95,7 @@ En términos técnicos cada registro funciona como un nodo que permite la constr
     # ------------------------------------------------------------------
     (1,2): dict(
         cuerpo='''
+<p>La creación de un establecimiento o nodo comienza con la creación de un nuevo registro. </p>
 
         ''',
         nota='''
