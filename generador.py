@@ -169,7 +169,7 @@ En términos técnicos cada registro funciona como un nodo que permite la constr
     # INICIO 2.1 — ¿Qué es una línea de trabajo?
     # ------------------------------------------------------------------
     (2,1): dict(
-        cuerpo='''
+        cuerpo=''' Las líneas de trabajo | flujos abren las posibilidades a la navegación.
 
         ''',
         nota='''
@@ -1150,7 +1150,7 @@ PRE = '''<!DOCTYPE html>
     <header>
         <div class="titulo">
             <h1>Das Narrenschiff</h1>
-            <h2>Manual del Sistema — Arquitectura del conocimiento</h2>
+            <h2>Manual del Sistema — Cartografia del saber</h2>
         </div>
 
         <form class="busqueda" role="search">
@@ -1308,13 +1308,13 @@ def render_index():
             <div class="ruta">Inicio</div>
 
             <div class="modulo-encabezado">
-                <h2>Das Narrenschiff — Manual del Sistema</h2>
+                <h2>Das Narrenschiff — Cartografía del saber</h2>
             </div>
 
             <h3>Bienvenid@</h3>
 
             <p>
-                Este manual documenta la arquitectura conceptual y técnica del sistema "Das Narrenschiff" (desarrollado con la aplicación FileMaker). Modela un viaje de exploración y diálogo con el saber, sea como logro o producto de la condición humana. Un saber paradójico, en el que abundan tanto certezas, incertidumbres y yerros que, en su conjunto, permiten avanzar en el propio saber. La aplicación toma su nombre de la conocida obra satírica de Sebastian Brant -del mismo nombre (1495). 
+                Esta cartografía documenta la arquitectura conceptual y técnica del sistema "Das Narrenschiff" (desarrollado con la aplicación FileMaker). Modela un viaje de exploración y diálogo con el saber, sea como logro o producto de la condición humana. Un saber paradójico, en el que abundan tanto certezas, incertidumbres y yerros que, en su conjunto, permiten avanzar en el propio saber. La aplicación toma su nombre de la conocida obra satírica de Sebastian Brant -del mismo nombre (1495). 
 </p>
 
 <p>
@@ -1342,7 +1342,9 @@ Usa el índice de la izquierda para navegar por los 12 módulos. Cada uno se des
 <li> Ahrens, S. (2020). El método Zettelkasten. Cómo tomar notas de forma eficaz para impulsar la esctitura y el aprendizaje de esutdiantes, académicos y escritores de no ficción (G. Carmona, Trans.). Create Space Independent Publishing Platf. </li>
 <li> Bourdieu, P. (1999/2000). Intelectuales, política y poder (A. Gutiérrez, Trans.; 1a ed.). Eudeba. </>
 <li>Brant, S. (1998). La nave de los necios. Akal. (Original work published 1495) </li>
+<li> Mills, C. W. (2004). La imaginación sociológica (F. M. Torner, Trans.). Fondo de Cultura Económica. (Original work published 1959) </li>
 <li>Munro, M. (2019). Learn FileMaker Pro 19: The Comprehensive Guide to Building Custom Databases. Apress. </li>
+
 </ul>
            
 </p>
@@ -1350,7 +1352,7 @@ Usa el índice de la izquierda para navegar por los 12 módulos. Cada uno se des
  <p>
     <div class="nota"> 
                 <strong>Nota de desarrollo</strong>
-                <p>Este manual está en construcción permanente. Consúltelo en http://manual.das-narrenschiff.de.</p>
+                <p>Este manual está en construcción permanente. Consúltelo en <a href="https://leodegunther.github.io/das-narrenschiff-manual/index.html.> Cartografía Das Narrenschiff></a></p>
             </div> 
 </p>
             
