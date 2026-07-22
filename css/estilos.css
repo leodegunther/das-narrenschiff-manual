@@ -111,6 +111,10 @@ aside {
   background-color: var(--c200);
   padding: 28px 0 40px;
   border-right: 1px solid var(--c300);
+  max-height: calc(100vh - 40px); /* resta el padding vertical del body */
+  overflow-y: auto;
+  position: sticky;
+  top: 20px; /* mismo valor que el padding del body, para que no quede pegado al borde */
 }
 
 aside h3 {
@@ -415,6 +419,29 @@ aside > ul > li > ul li.lleno a::after {
   height: 18px;
   color: var(--c500);
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Reproductor de audio (entrevistas, podcasts, clases grabadas)
+   ========================================================================== */
+.audio-embed {
+  margin: 24px 0;
+  max-width: 68ch;
+  padding: 14px 16px;
+  background-color: var(--c100);
+  border: 1px solid var(--c300);
+  border-radius: 8px;
+}
+
+.audio-embed .audio-titulo {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.audio-embed audio {
+  width: 100%;
+  display: block;
 }
 
 /* ==========================================================================
