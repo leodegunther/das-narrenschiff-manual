@@ -841,7 +841,7 @@ Archipiélagos del saber ofrece una curaduría{cita_nota(7)} para organizar, alm
 </p>
 
  <p>
- Esta guía documenta la arquitectura conceptual, técnica y operativa del sistema "Archipiélagos del saber" desarrollado con la aplicación FileMaker v19.3. La primera ofrece los presupuestos teóricos y metodológicos que orientaron el desarrollo de la aplicación, la segunda presenta el proceso de diseño, desarrollo e implementación y, la tercera, ofrece una guía de uso.
+ Esta guía documenta la arquitectura conceptual, técnica y operativa del sistema "Archipiélagos del saber" desarrollado con la aplicación FileMaker v19.3{cita_nota(10)}. La primera ofrece los presupuestos teóricos y metodológicos que orientaron el desarrollo de la aplicación, la segunda presenta el proceso de diseño, desarrollo e implementación y, la tercera, ofrece una guía de uso.
 </P>
 
 <p>
@@ -873,12 +873,13 @@ Usa el índice de la izquierda para navegar por la guía de uso.
     "Morin, E. (1999). Los 7 saberes necesarios para la educación del futuro (M. Vallejo-Gómez &amp; F. Girard, Vallejo, Nelson, Trans.). Unesco.",
     "Glissant, E. d. (2020). Treatise on the whole-world (C. Britton, Trans.). Liverpool University Press.",
     "Brant, S. (1998). La nave de los necios. Akal. (Original work published 1495)",
-    "Foucault, M. (1998). Historia de la locura en la época clásica I (J. Utrilla, Trans.). Fondo de Cultura Económica. (Original work published 1964)",
-    "Texto de la segunda nota al pie.",
+	"Foucault, M. (1998). Historia de la locura en la época clásica I (J. Utrilla, Trans.). Fondo de Cultura Económica. (Original work published 1964)",
+    "Bauman, Z. (2008). Archipiélago de excepciones (A. S. Mosqueda, Trans.). Katz-CCCB. (Original work published 2005)",
     "Texto de la segunda nota al pie.",
     "Bhaskar, M. (2014). La máquina de contenido. Hacia una teoría de la edición desde la imprenta hasta la red digital (R. Rubio, Trans.). Fondo de Cultura Económica. (Original work published 2013.)",
     "Nos referimos a la idea de que una emergencia surge de las interacciones de un sistema, aunque no forme parte de él.",
     "Bourdieu, P. (1976/2000). Sociology in question (R. Nice, Trans.). Sage.",
+	"Filemaker 19.3 https://www.claris.com/es/filemaker/",
 ])}
 
 
