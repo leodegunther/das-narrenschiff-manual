@@ -868,15 +868,6 @@ Cada módulo del sistema se presenta bajo dos lógicas. Una formal - establecimi
 Usa el índice de la izquierda para navegar por la guía de uso.
 </p>
 
-{bibliografia([
-    "Ahrens, S. (2020). El método Zettelkasten. Cómo tomar notas de forma eficaz para impulsar la esctitura y el aprendizaje de estudiantes, académicos y escritores de no ficción (G. Carmona, Trans.). Create Space Independent Publishing Platf.",
-    "Bunge, M. (1999). Buscar la filosofía en las ciencias sociales (T. Aguilar., Trans.). Fondo de Cultura Económica.",
-    "Lipman, M. (2016). El lugar del pensamiento en la educación (M. Gómez, Trans.; Gómez, Manuela ed.). Octaedro. (Original work published 2003 y 1998)",
-    "Lussault, M. (2015). El hombre espacial. La construcción social del espacio humano (H. Cardoso, Trans.). Amorrortu/editores. (Original work published 2007)",
-    "Mills, C. W. (2004). La imaginación sociológica (F. M. Torner, Trans.). Fondo de Cultura Económica. (Original work published 1959)",
-    "Munro, M. (2019). Learn FileMaker Pro 19: The Comprehensive Guide to Building Custom Databases. Apress.",
-    "Valencia, G. (2007). Entre Cronos y Kayros. Las formas del tiempo sociohistórico. Anthropos.",
-])}
 
 {notas_al_pie([
     "Morin, E. (1999). Los 7 saberes necesarios para la educación del futuro (M. Vallejo-Gómez &amp; F. Girard, Vallejo, Nelson, Trans.). Unesco.",
