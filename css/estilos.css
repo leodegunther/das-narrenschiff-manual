@@ -95,6 +95,54 @@ header {
 
 .busqueda input::placeholder { color: var(--tinta-suave); }
 
+.busqueda-resultados {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border: 1px solid var(--c300);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(58, 46, 41, 0.15);
+  max-height: 420px;
+  overflow-y: auto;
+  z-index: 50;
+}
+
+.busqueda-resultados__item {
+  display: block;
+  padding: 10px 16px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--c100);
+}
+
+.busqueda-resultados__item:last-child { border-bottom: none; }
+
+.busqueda-resultados__item:hover { background-color: var(--c100); }
+
+.busqueda-resultados__titulo {
+  display: block;
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--tinta);
+}
+
+.busqueda-resultados__fragmento {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+  margin-top: 2px;
+}
+
+.busqueda-resultados__vacio {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
 /* ==========================================================================
    Layout principal
    ========================================================================== */
@@ -133,8 +181,29 @@ aside ul {
   margin: 0;
 }
 
-aside > ul > li { border-bottom: 1px solid var(--c300); }
-aside > ul > li:last-child { border-bottom: none; }
+/* ---- Nivel 1 — Arquitectura (conceptual / técnica / operativa) ---- */
+.lista-arquitecturas > li { border-bottom: 1px solid var(--c300); }
+.lista-arquitecturas > li:last-child { border-bottom: none; }
+
+.arquitectura-toggle {
+  padding: 15px 24px;
+  background-color: var(--c300);
+  font-family: var(--fuente-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.lista-modulos {
+  display: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-arquitecturas > li.abierto > .lista-modulos { display: block; }
+
+/* ---- Nivel 2 — Módulo (p. ej. "3. Establecimientos") ---- */
+.lista-modulos > li { border-top: 1px solid var(--c300); }
+.lista-modulos > li:first-child { border-top: none; }
 
 .modulo-toggle {
   display: flex;
@@ -156,6 +225,27 @@ aside > ul > li:last-child { border-bottom: none; }
   font-size: 0.85rem;
 }
 
+/* Módulo con un solo subítem: enlace directo al módulo (sin toggle,
+   sin chevron, sin submenú que repita el mismo título dos veces). */
+.modulo-link-directo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  color: var(--tinta) !important;
+  text-decoration: none;
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.modulo-link-directo:hover { background-color: var(--c300); }
+
+.modulo-link-directo.activo {
+  background-color: var(--c300);
+  font-weight: 700;
+}
+
 .chevron {
   margin-left: auto;
   width: 11px;
@@ -165,19 +255,23 @@ aside > ul > li:last-child { border-bottom: none; }
   transition: transform 0.15s ease;
 }
 
-aside > ul > li.abierto .chevron { transform: rotate(180deg); }
-aside > ul > li.abierto > ul { display: block; }
+/* El chevron gira y el submenú se despliega en cualquier nivel donde el
+   <li> inmediato tenga la clase "abierto" — no depende de la profundidad. */
+li.abierto > a .chevron { transform: rotate(180deg); }
 
-aside > ul > li > ul {
+.lista-subitems {
   display: none;
   list-style: none;
   padding: 0 0 12px;
   margin: 0;
 }
 
-aside > ul > li > ul li { margin: 0; }
+.lista-modulos > li.abierto > .lista-subitems { display: block; }
 
-aside > ul > li > ul li a {
+/* ---- Nivel 3 — Subítem (p. ej. "3.1 ¿Qué es?") ---- */
+.lista-subitems li { margin: 0; }
+
+.lista-subitems li a {
   display: block;
   padding: 7px 24px 7px 46px;
   font-family: var(--fuente-texto);
@@ -197,12 +291,12 @@ aside > ul > li > ul li a {
   cursor: default;
 }
 
-aside > ul > li > ul li a:hover {
+.lista-subitems li a:hover {
   background-color: var(--c300);
   color: var(--tinta);
 }
 
-aside > ul > li > ul li.activo a {
+.lista-subitems li.activo a {
   background-color: var(--c300);
   font-weight: 600;
   color: var(--tinta);
@@ -210,12 +304,12 @@ aside > ul > li > ul li.activo a {
 
 /* Indicador de subítem con contenido ya escrito (detectado automáticamente:
    aparece cuando el cuerpo del subítem no está vacío) */
-aside > ul > li > ul li.lleno a {
+.lista-subitems li.lleno a {
   color: var(--tinta);
   font-weight: 500;
 }
 
-aside > ul > li > ul li.lleno a::after {
+.lista-subitems li.lleno a::after {
   content: "";
   display: inline-block;
   width: 6px;
@@ -276,12 +370,59 @@ aside > ul > li > ul li.lleno a::after {
   display: inline-block;
 }
 
+/* Subtítulos internos de página — usados cuando un módulo agrupa varias
+   subdivisiones numeradas del esquema original (ej. "1.1 Contexto" dentro
+   del módulo "Problema de investigación") en vez de tener un nodo de menú
+   separado por cada una. */
+.contenido h4 {
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--tinta);
+  margin: 36px 0 12px;
+}
+
+.contenido h5 {
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--tinta-suave);
+  margin: 24px 0 10px;
+}
+
+.contenido h6 {
+  font-family: var(--fuente-utilitaria);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  margin: 18px 0 8px;
+}
+
 .contenido p {
   line-height: 1.7;
   color: var(--tinta);
   font-size: 1.02rem;
   max-width: 68ch; /* ancho de línea legible, independiente del marco general */
 }
+
+.contenidobiblio {
+  line-height: 1.05;
+  color: var(--tinta);
+  letter-spacing: 0.01em;
+  word-spacing: 0.08em;
+  font-size: 1.02rem;
+  max-width: 68ch; /* ancho de línea legible, independiente del marco general */
+}
+
+.contenidobiblio p {
+	line-height: 1.4;
+	margin: 0 0 1em;
+	padding-left: 1.27cm;
+	text-indent: -1.27cm
+}
+
 
 .nota {
   background-color: var(--c100);
@@ -308,6 +449,19 @@ aside > ul > li > ul li.lleno a::after {
   margin-top: 32px;
   display: flex;
   gap: 10px;
+}
+
+.epigrafe {
+  padding: 4px 20px 20px;
+  margin-left: auto;
+  max-width: 50ch;
+  font-family: var(--fuente-display);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--tinta-suave);
+  text-align: right;
+  border-right: 3px solid var(--c400);
 }
 
 .navegacion a {
@@ -443,6 +597,44 @@ aside > ul > li > ul li.lleno a::after {
   width: 100%;
   display: block;
 }
+
+
+.pie-notas {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid #999;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+.pie-notas ol {
+  padding-left: 1.4rem;
+}
+
+.pie-notas li {
+  margin-bottom: 0.8rem;
+}
+
+sup {
+  font-size: 0.7em;
+  vertical-align: super;
+}
+
+sup a {
+  text-decoration: none;
+  color: inherit;
+}
+
+sup a:hover {
+  text-decoration: underline;
+}
+
+
+
+
+
+
 
 /* ==========================================================================
    Pie de página

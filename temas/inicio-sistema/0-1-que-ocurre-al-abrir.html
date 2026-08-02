@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Das Narrenschiff — ¿Qué ocurre al abrir el sistema?</title>
+<title>Archipiélagos del saber — ¿Qué ocurre al abrir el sistema?</title>
 <style>html{background-color:#DDB4A6;}</style>
 <link rel="stylesheet" href="../../css/estilos.css">
 </head>
@@ -11,8 +11,10 @@
 <div class="contenedor">
     <header>
         <div class="titulo">
-            <h1>Das Narrenschiff</h1>
-            <h2>Guía de uso — Cartografía del saber</h2>
+            <h1>Archipiélagos del saber</h1>
+            <h2>Guía — conceptual, técnica y operativa</h2>
+			<h2> Leonel De Gunther D. - Universidad de Sonora </h2>
+			<h2> Departamento de Bellas Artes </h2>
         </div>
 
         <form class="busqueda" role="search">
@@ -157,7 +159,7 @@
                     </a>
                     <ul>
                         <li><a href="../ficheros/11-1-que-es.html">11.1 ¿Qué es un fichero?</a></li>
-                        <li><a href="../ficheros/11-2-ejemplos-de-uso.html">11.2 Ejemplos de uso</a></li>
+                        <li class="lleno"><a href="../ficheros/11-2-ejemplos-de-uso.html">11.2 Ejemplos de uso</a></li>
                     </ul>
                 </li>
                 <li>
@@ -166,7 +168,7 @@
                         <svg class="chevron" viewBox="0 0 512 512"><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
                     </a>
                     <ul>
-                        <li><a href="../otros/12-1-que-incluye.html">12.1 ¿Qué incluye este apartado?</a></li>
+                        <li class="lleno"><a href="../otros/12-1-que-incluye.html">12.1 ¿Qué incluye este apartado?</a></li>
                     </ul>
                 </li>
             </ul>
@@ -182,18 +184,16 @@
             <h3>¿Qué ocurre al abrir el sistema?</h3>
 
             <p>
-                Al abrir el sistema, antes de que puedas empezar a trabajar, ocurren varias verificaciones automáticas en segundo plano:
+                Cada vez que el sistema inicia se realizan algunas verificaciones automáticas. Solo debes esperar a que el proceso termine. Abajo se enuncian:
             </p>
             <ul class="lista-relaciones">
-                <li><strong>Auditoría de huérfanos</strong> — si han pasado más de 15 días desde la última revisión, el sistema pregunta si quieres auditar registros que quedaron sin relación completa (Establecimiento, Línea, Proyecto o Tarea faltante).</li>
-                <li><strong>Verificación de subtareas del día</strong> — se muestra una pantalla con las subtareas de hoy y de ayer antes de continuar hacia la Agenda.</li>
-                <li><strong>Copia de respaldo</strong> — se genera una copia de seguridad rotativa mientras trabajas, sin que tengas que hacer nada.</li>
+                <li><strong>Auditoría de registros</strong>: cada 15 días, el sistema pregunta si quieres auditar registros que quedaron sin una relación completa (Establecimiento, Línea, Proyecto, Tarea o subtarea faltante).</li>
+				<li><strong>Copia de respaldo</strong>: durante inicio, el sistema crea una copia de seguridad rotativa (de 1 a 5.</li>
+                <li><strong>Verificación de subtareas del día</strong>: se muestra una pantalla con las subtareas de hoy o anteriores.
+				<li><strong>Verificación de instalación</strong>: se verifica la instalación de las guías de escritura. Este proceso ocurre una vez. </li>
+				<li> <strong> Continuar hacia Agenda </strong>: para continuar hacia hacia la Agenda, haz clic en botón [Continuar]</li>
             </ul>
 
-            <div class="nota">
-                <strong>Nota de desarrollo</strong>
-                <p>Falta confirmar el detalle exacto de "inicialización de plantillas" mencionado por el autor -- no está documentado todavía si es una verificación automática al abrir, o algo que ocurre solo la primera vez que se instala el sistema. Verificar y actualizar este texto en cuanto se confirme.</p>
-            </div>
             <div class="navegacion">
                 <span class="boton-desactivado">← Anterior</span>
                 <a href="../../index.html">Índice</a>
@@ -203,10 +203,12 @@
     </main>
 
     <footer>
-        <strong>Das Narrenschiff</strong> — Guía de uso · v0.1 · Inicio: julio de 2026
+        <strong>Archipiélagos del saber</strong> — Guía conceptual, técnica y operativa · v0.1 · Inicio: julio de 2026
     </footer>
 </div>
 
+<script>window.PROFUNDIDAD_SITIO = "../../";</script>
+<script src="../../js/busqueda-indice.js"></script>
 <script src="../../js/app.js"></script>
 </body>
 </html>

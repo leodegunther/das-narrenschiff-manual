@@ -1,560 +1,520 @@
 #!/usr/bin/env python3
 """
-Generador de la Guía de uso Das Narrenschiff.
+Generador de la Guía de uso Archipiélagos del saber.
 Vuelve a construir TODAS las páginas a partir de una sola definición
 de módulos, para evitar inconsistencias entre archivos.
+
+VERSIÓN CON ARQUITECTURAS (3 niveles): el índice lateral ahora agrupa
+los módulos bajo tres grandes categorías —Arquitectura conceptual,
+Arquitectura técnica y Arquitectura operativa—, cada una con su propia
+lista de módulos numerados desde 1. La numeración de un módulo NO es
+única por sí sola: lo único globalmente único es su `folder` (nombre
+de carpeta), así que toda comparación de "misma página"/"misma
+carpeta" se hace por folder, nunca por número de módulo.
 """
 import os, re
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 
 # ============================================================
-# Definición de los módulos. La mayoría con 4 subítems
-# (Qué es / Crear / Editar información / Relaciones); los
-# módulos 9, 10 y 11 tienen un comportamiento distinto y se
-# simplificaron aparte (ver más abajo). "Inicio del sistema"
-# no lleva número — es una sola página, no un tema con CRUD.
+# Subítems estándar para los módulos operativos "de catálogo"
+# (Establecimientos, Líneas de trabajo, Proyectos, Tareas,
+# Subtareas, Contactos, Recursos, Comentarios). Antes tenían 4
+# subítems (Qué es / Crear / Editar información / Relaciones);
+# ahora solo 2 — "Editar información" y "Relaciones" se retiran,
+# y "Crear" se fusiona con "Editar" en un solo apartado. El
+# título ya no repite el nombre del módulo (antes "¿Qué es un
+# establecimiento?", ahora "¿Qué es?" a secas — el nombre del
+# módulo ya da ese contexto en el encabezado de la página).
 # ============================================================
-# subitems: (num, slug, título-en-menú)
-SUBITEMS_BASE = lambda art_sust: [
-    (1, "que-es", f"¿Qué es {art_sust}?"),
-    (2, "crear", f"Crear {art_sust}"),
-    (3, "editar-informacion", "Editar información"),
-    (4, "relaciones", "Relaciones"),
+SUBITEMS_ESTANDAR = [
+    (1, "que-es", "¿Qué son?"),
+    (2, "crear-y-editar", "Crear y editar"),
 ]
 
-MODULOS = [
-    dict(num=0, nombre="Inicio del sistema", metafora=None, folder="inicio-sistema",
-         sin_numero=True,
+# ============================================================
+# ARQUITECTURA CONCEPTUAL — 11 módulos, cada uno de una sola
+# página (enlace directo en el sidebar, sin submenú). La
+# numeración profunda del esquema original (1.1, 1.4.1, 1.6.2,
+# etc.) NO se convierte en nodos de menú separados — vive DENTRO
+# de cada página como subtítulos internos (<h4>), porque este
+# contenido se lee como texto continuo (una tesis/documento), no
+# como temas de referencia independientes. Ver GUÍA DE SUBTÍTULOS
+# INTERNOS más abajo para el detalle completo de cada módulo.
+# ============================================================
+MODULOS_CONCEPTUAL = [
+    dict(num=1, nombre="Resumen", metafora=None, folder="conceptual-resumen",
+         subitems=[(1, "resumen", "Resumen")]),
+    dict(num=2, nombre="Palabras clave", metafora=None, folder="conceptual-palabras-clave",
+         subitems=[(1, "palabras-clave", "Palabras clave")]),
+    dict(num=3, nombre="Abstract", metafora=None, folder="conceptual-abstract",
+         subitems=[(1, "abstract", "Abstract")]),
+    dict(num=4, nombre="Keywords", metafora=None, folder="conceptual-keywords",
+         subitems=[(1, "keywords", "Keywords")]),
+    dict(num=5, nombre="Introducción", metafora=None, folder="conceptual-introduccion",
+         subitems=[(1, "introduccion", "Introducción")]),
+    dict(num=6, nombre="Problema de investigación", metafora=None, folder="conceptual-problema-investigacion",
+         subitems=[(1, "problema-de-investigacion", "Problema de investigación")]),
+    dict(num=7, nombre="Orientador teórico", metafora=None, folder="conceptual-orientador-teorico",
+         subitems=[(1, "orientador-teorico", "Orientador teórico")]),
+    dict(num=8, nombre="Orientador metodológico", metafora=None, folder="conceptual-orientador-metodologico",
+         subitems=[(1, "orientador-metodologico", "Orientador metodológico")]),
+    dict(num=9, nombre="Resultados y discusión", metafora=None, folder="conceptual-resultados-discusion",
+         subitems=[(1, "resultados-y-discusion", "Resultados y discusión")]),
+    dict(num=10, nombre="Conclusiones", metafora=None, folder="conceptual-conclusiones",
+         subitems=[(1, "conclusiones", "Conclusiones")]),
+    dict(num=11, nombre="Bibliografía", metafora=None, folder="conceptual-bibliografia",
+         subitems=[(1, "bibliografia", "Bibliografía")]),
+]
+
+# ------------------------------------------------------------------
+# GUÍA DE SUBTÍTULOS INTERNOS — Arquitectura conceptual
+# Al escribir el cuerpo de estos dos módulos, usar <h4> para cada
+# punto de la lista (conserva el esquema numerado original completo,
+# solo que como subtítulos DENTRO de la página en vez de nodos de
+# menú aparte):
+#
+# Módulo 6 — "Problema de investigación":
+#   <h4>1.1 Contexto</h4>
+#   <h4>1.2 Revisión de la literatura</h4>
+#   <h4>1.3 Enunciación del problema</h4>
+#   <h4>1.4 Pregunta principal</h4>
+#     <h5>1.4.1 Preguntas particulares</h5>
+#   <h4>1.5 Supuestos de investigación</h4>
+#   <h4>1.6 Objetivos de investigación</h4>
+#     <h5>1.6.1 Objetivo general</h5>
+#     <h5>1.6.2 Objetivos particulares</h5>
+#   <h4>1.7 Justificación</h4>
+#
+# Módulo 8 — "Orientador metodológico":
+#   <h4>3.1 Descripción de la metodología</h4>
+#   <h4>3.2 Técnicas de recolección y análisis de la información</h4>
+#   <h4>3.3 Participantes</h4>
+#   <h4>3.4 Consideraciones éticas</h4>
+# ------------------------------------------------------------------
+
+# ============================================================
+# ARQUITECTURA TÉCNICA — 7 módulos, mismo criterio: la numeración
+# profunda (hasta 1.1.1.4) vive como subtítulos internos dentro de
+# cada fase, no como nodos de menú separados.
+# ============================================================
+MODULOS_TECNICA = [
+    dict(num=1, nombre="Diseño de archipiélagos del saber", metafora=None, folder="tecnica-diseno",
+         subitems=[(1, "diseno", "Diseño de archipiélagos del saber")]),
+    dict(num=2, nombre="Fase de análisis", metafora=None, folder="tecnica-fase-analisis",
+         subitems=[(1, "fase-analisis", "Fase de análisis")]),
+    dict(num=3, nombre="Fase de diseño", metafora=None, folder="tecnica-fase-diseno",
+         subitems=[(1, "fase-diseno", "Fase de diseño")]),
+    dict(num=4, nombre="Fase de desarrollo", metafora=None, folder="tecnica-fase-desarrollo",
+         subitems=[(1, "fase-desarrollo", "Fase de desarrollo")]),
+    dict(num=5, nombre="Fase de implementación", metafora=None, folder="tecnica-fase-implementacion",
+         subitems=[(1, "fase-implementacion", "Fase de implementación")]),
+    dict(num=6, nombre="Conclusiones", metafora=None, folder="tecnica-conclusiones",
+         subitems=[(1, "conclusiones", "Conclusiones")]),
+    dict(num=7, nombre="Bibliografía", metafora=None, folder="tecnica-bibliografia",
+         subitems=[(1, "bibliografia", "Bibliografía")]),
+]
+
+# ------------------------------------------------------------------
+# GUÍA DE SUBTÍTULOS INTERNOS — Arquitectura técnica
+#
+# Módulo 1 — "Diseño de archipiélagos del saber" (introducción general):
+#   <h4>1.1 Fases del diseño, desarrollo, implementación y evaluación</h4>
+#   (panorama breve de las 4 fases que siguen, cada una ya es su propio módulo)
+#
+# Módulo 2 — "Fase de análisis":
+#   <h4>1.1.1 Fase de análisis</h4>
+#     <h5>1.1.1.1 Análisis</h5>
+#     <h5>1.1.1.2 Análisis de los requerimientos técnicos</h5>
+#     <h5>1.1.1.3 Requerimientos del sistema</h5>
+#     <h5>1.1.1.4 Herramientas de apoyo (sub-aplicaciones)</h5>
+#
+# Módulo 3 — "Fase de diseño":
+#   <h4>1.2 Fase 2: Diseño</h4>
+#     <h5>1.2.1 Diseño de interacciones</h5>
+#       <h6>1.2.1.2 Selección de contenidos</h6>
+#       <h6>1.2.1.3 Selección de estrategias</h6>
+#       <h6>1.2.1.4 Evaluación</h6>
+#     <h5>1.2.2 Diseño hipermedia</h5>
+#       <h6>1.2.2.1 Interfaz</h6>
+#       <h6>1.2.2.2 Hipertexto, nodos y enlaces</h6>
+#       <h6>1.2.2.3 Audio</h6>
+#       <h6>1.2.2.4 Animación</h6>
+#       <h6>1.2.2.5 Imágenes</h6>
+#
+# Módulo 4 — "Fase de desarrollo":
+#   <h4>1.3 Fase 3: Desarrollo</h4>
+#     <h5>1.3.1 Desarrollo de la estructura del hipermedia</h5>
+#     <h5>1.3.2 Desarrollo de los contenidos</h5>
+#
+# Módulo 5 — "Fase de implementación":
+#   <h4>1.4 Fase 4: Implementación</h4>
+# ------------------------------------------------------------------
+
+# ============================================================
+# ARQUITECTURA OPERATIVA — los 14 módulos de uso del sistema.
+#   1  Inicio del sistema        (1 subítem — página única)
+#   2  Interfaz                  (1 subítem — página única, nueva)
+#   3–10  Establecimientos … Comentarios  (2 subítems c/u, SUBITEMS_ESTANDAR)
+#  11–14  Campos de saberes … Otros       (quedan como estaban)
+# ============================================================
+MODULOS_OPERATIVA = [
+    dict(num=1, nombre="Inicio del sistema", metafora=None, folder="inicio-sistema",
          subitems=[(1, "que-ocurre-al-abrir", "¿Qué ocurre al abrir el sistema?")]),
-    dict(num=1, nombre="Establecimientos", metafora="Nodos", folder="establecimientos",
-         subitems=SUBITEMS_BASE("un establecimiento")),
-    dict(num=2, nombre="Líneas de trabajo", metafora="Flujos", folder="lineas-trabajo",
-         subitems=SUBITEMS_BASE("una línea de trabajo")),
-    dict(num=3, nombre="Proyectos", metafora="Trayectorias", folder="proyectos",
-         subitems=SUBITEMS_BASE("un proyecto")),
-    dict(num=4, nombre="Tareas", metafora="Movimientos", folder="tareas",
-         subitems=SUBITEMS_BASE("una tarea")),
-    dict(num=5, nombre="Subtareas", metafora="Rutas", folder="subtareas",
-         subitems=SUBITEMS_BASE("una subtarea")),
-    dict(num=6, nombre="Contactos", metafora="Vínculos", folder="contactos",
-         subitems=SUBITEMS_BASE("un contacto")),
-    dict(num=7, nombre="Recursos", metafora="Repositorios", folder="recursos",
-         subitems=SUBITEMS_BASE("un recurso")),
-    dict(num=8, nombre="Comentarios", metafora="Citas", folder="comentarios",
-         subitems=SUBITEMS_BASE("un comentario")),
-    dict(num=9, nombre="Campos de saberes", metafora="Archipiélagos", folder="campos-saberes",
+    dict(num=2, nombre="Interfaz", metafora=None, folder="interfaz",
+         subitems=[(1, "que-es", "¿Qué es la interfaz?")]),
+    dict(num=3, nombre="Establecimientos", metafora="Nodos", folder="establecimientos",
+         subitems=SUBITEMS_ESTANDAR),
+    dict(num=4, nombre="Líneas de trabajo", metafora="Flujos", folder="lineas-trabajo",
+         subitems=SUBITEMS_ESTANDAR),
+    dict(num=5, nombre="Proyectos", metafora="Trayectorias", folder="proyectos",
+         subitems=SUBITEMS_ESTANDAR),
+    dict(num=6, nombre="Tareas", metafora="Movimientos", folder="tareas",
+         subitems=SUBITEMS_ESTANDAR),
+    dict(num=7, nombre="Subtareas", metafora="Rutas", folder="subtareas",
+         subitems=SUBITEMS_ESTANDAR),
+    dict(num=8, nombre="Contactos", metafora="Vínculos", folder="contactos",
+         subitems=SUBITEMS_ESTANDAR),
+    dict(num=9, nombre="Recursos", metafora="Repositorios", folder="recursos",
+         subitems=SUBITEMS_ESTANDAR),
+    dict(num=10, nombre="Comentarios", metafora="Citas", folder="comentarios",
+         subitems=SUBITEMS_ESTANDAR),
+    dict(num=11, nombre="Campos de saberes", metafora="Archipiélagos", folder="campos-saberes",
          subitems=[(1, "que-es", "¿Qué es un campo de saberes?"),
                    (2, "crear", "Crear un campo de saberes")]),
-    dict(num=10, nombre="Revisión de literatura", metafora="Cofres", folder="revision-literatura",
+    dict(num=12, nombre="Revisión de literatura", metafora="Cofres", folder="revision-literatura",
          subitems=[(1, "que-es", "¿Qué es una revisión de literatura?"),
                    (2, "crear", "Crear una revisión de literatura")]),
-    dict(num=11, nombre="Ficheros", metafora="Mareas", folder="ficheros",
+    dict(num=13, nombre="Ficheros", metafora="Mareas", folder="ficheros",
          subitems=[(1, "que-es", "¿Qué es un fichero?"),
                    (2, "ejemplos-de-uso", "Ejemplos de uso")]),
-    dict(num=12, nombre="Otros", metafora="Cajón de sastre", folder="otros",
-         subitems=[(1,"que-incluye","¿Qué incluye este apartado?")]),
+    dict(num=14, nombre="Otros", metafora="Cajón de sastre", folder="otros",
+         subitems=[(1, "que-incluye", "¿Qué incluye este apartado?")]),
+]
+
+# ============================================================
+# Las tres arquitecturas — nivel superior del índice lateral.
+# `clave` identifica la arquitectura de forma única (para saber
+# cuál rama del menú abrir); `modulos` es la lista de módulos de
+# esa arquitectura, cada uno numerado desde 1 dentro de la suya.
+# ============================================================
+ARQUITECTURAS = [
+    dict(clave="conceptual", nombre="Arquitectura conceptual", modulos=MODULOS_CONCEPTUAL),
+    dict(clave="tecnica", nombre="Arquitectura técnica", modulos=MODULOS_TECNICA),
+    dict(clave="operativa", nombre="Arquitectura operativa", modulos=MODULOS_OPERATIVA),
 ]
 
 def archivo_de(modulo, sub_num):
     slug = next(s[1] for s in modulo["subitems"] if s[0] == sub_num)
     return f"{modulo['num']}-{sub_num}-{slug}.html"
 
+# ================================================================================
+# HELPERS DE CONTENIDO ACADÉMICO — notas al pie, citas, epígrafe, bibliografía.
+#
+# Por qué existen: escribir <li id="notaN"> y <a href="#notaN"> a mano en dos
+# lugares distintos del texto es fácil de desincronizar (un ID duplicado, un
+# href que quedó apuntando al número equivocado tras copiar/pegar, un <li>
+# sin cerrar). Estas funciones generan siempre el HTML correcto a partir de
+# datos simples (texto, número), así ese tipo de error deja de ser posible.
+#
+# Uso típico dentro de un cuerpo='''...''':
+#
+#     'Archipiélagos del saber ofrece una curaduría' + cita_nota(7) + ' para...'
+#     ...
+#     epigrafe("Es necesario aprender a navegar...", cita_num=1)
+#     ...
+#     bibliografia([
+#         "Ahrens, S. (2020). El método Zettelkasten...",
+#         "Bunge, M. (1999). Buscar la filosofía...",
+#     ])
+#     ...
+#     notas_al_pie([
+#         "Morin, E. (1999). Los 7 saberes necesarios...",
+#         "Glissant, E. d. (2020). Treatise on the whole-world...",
+#     ])
+#
+# El número de cada nota lo decide el ORDEN en la lista que se le pasa a
+# notas_al_pie() — la nota 1 es el primer elemento, la nota 2 el segundo,
+# etc. cita_nota(N) y notas_al_pie(...) hay que mantenerlos consistentes a
+# mano en cuanto al ORDEN en que aparecen citados en el texto (esto no se
+# puede generar solo sin saber en qué orden el autor va citando cada una).
+# ================================================================================
+
+def cita_nota(numero):
+    """Superíndice que cita una nota al pie, p. ej. cita_nota(3) -> ³ enlazado
+    a #nota3. Usar SIEMPRE esta función en vez de escribir el <sup> a mano —
+    así el número mostrado y el destino del enlace nunca pueden desincronizarse."""
+    return f'<sup><a href="#nota{numero}">{numero}</a></sup>'
+
+def notas_al_pie(lista_notas):
+    """Genera la sección completa de notas al pie a partir de una lista de
+    strings (el texto de cada nota, en el mismo orden que sus citas en el
+    texto). Los <li id="notaN"> se numeran automáticamente según la posición
+    en la lista — nunca hay que escribir el número a mano, así que no puede
+    haber IDs duplicados ni <li> mal cerrados."""
+    items = "\n".join(
+        f'    <li id="nota{i}">\n      {texto}\n      <a href="#top">↩</a>\n    </li>'
+        for i, texto in enumerate(lista_notas, start=1)
+    )
+    return f'<section class="pie-notas">\n  <hr>\n  <ol>\n{items}\n  </ol>\n</section>'
+
+def epigrafe(texto, cita_num=None):
+    """Genera el <div class="epigrafe">. Si cita_num se especifica, agrega el
+    superíndice de cita al final (mismo mecanismo que cita_nota, sin riesgo
+    de desincronizarlo)."""
+    nota_html = cita_nota(cita_num) if cita_num is not None else ''
+    return f'<div class="epigrafe">{texto}{nota_html}</div>'
+
+def bibliografia(lista_entradas):
+    """Genera el bloque de bibliografía a partir de una lista de strings (una
+    referencia completa por elemento). Evita los <p></p> vacíos sueltos que
+    aparecen al copiar/pegar entradas a mano y dejar alguna en blanco —
+    cualquier entrada vacía o solo espacios se descarta automáticamente."""
+    items = "\n".join(f"<p>{e}</p>" for e in lista_entradas if e.strip())
+    return f'<div class="contenidobiblio">\n<b>Bibliografía</b>\n\n{items}\n</div>'
+
+# ================================================================================
+# PLANTILLAS DE COMPONENTES — copiar y pegar dentro de cualquier cuerpo='''...'''
+# Reemplazar solo lo que dice EN_MAYÚSCULAS. No pegar comillas triples (''') aquí
+# dentro de un cuerpo — rompe la cadena.
+# ================================================================================
+#
+# VIDEO (YouTube) — usar siempre /embed/, nunca /watch?v=:
+#
+#     <div class="video-embed">
+#         <iframe src="https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO" title="TÍTULO DEL VIDEO" allowfullscreen></iframe>
+#     </div>
+#
+# IMAGEN — la ruta es relativa desde el archivo temas/<modulo>/<archivo>.html,
+# así que casi siempre empieza con ../../img/ (dos niveles hacia arriba):
+#
+#     <figure class="figura">
+#         <img src="../../img/NOMBRE_DE_LA_IMAGEN.jpg" alt="DESCRIPCIÓN DE LA IMAGEN">
+#         <figcaption>TEXTO OPCIONAL DEBAJO DE LA IMAGEN</figcaption>
+#     </figure>
+#
+# ENLACE A DOCUMENTO (PDF, Word, etc.):
+#
+#     <a class="enlace-archivo" href="../../docs/NOMBRE_DEL_ARCHIVO.pdf" target="_blank">TEXTO DEL ENLACE</a>
+#
+# AUDIO (entrevista, podcast, clase grabada):
+#
+#     <div class="audio-embed">
+#         <p class="audio-titulo">TÍTULO O DESCRIPCIÓN DEL AUDIO</p>
+#         <audio controls src="../../audio/NOMBRE_DEL_ARCHIVO.mp3"></audio>
+#     </div>
+#
+# ================================================================================
+
 # ============================================================
-# Contenido real. Se autogenera vacío (título + espacio en blanco)
-# para TODOS los subítems de MODULOS — el autor lo llena desde
-# generador.py directamente, editando cuerpo/nota de cada entrada.
+# Contenido — vacío para TODOS los subítems (plantilla lista
+# para volver a escribirse desde cero). Clave: (arquitectura,
+# num_modulo, num_subitem) — la arquitectura entra en la clave
+# porque el número de módulo YA NO es único por sí solo (cada
+# arquitectura numera sus propios módulos desde 1).
 # ============================================================
 CONTENIDO = {
+    # ======================================================================
+    # ARQUITECTURA CONCEPTUAL
+    # ======================================================================
+    # 1.1 Resumen — Resumen
+    ("conceptual", 1, 1): dict(cuerpo='''
+	<p>"Archipiélagos del saber" tiene por objetivo </P>
+	
+	
+        ''', nota='''
+        '''),
+    # 2.1 Palabras clave — Palabras clave
+    ("conceptual", 2, 1): dict(cuerpo='''
+	<p> Saber, Filemaker<sup>1</sup>, Investigación, Escritura,  </p>
+	
+	
+	
+        ''', nota='''
+        '''),
+    # 3.1 Abstract — Abstract
+    ("conceptual", 3, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 4.1 Keywords — Keywords
+    ("conceptual", 4, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 5.1 Introducción — Introducción
+    ("conceptual", 5, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 6.1 Problema de investigación — Problema de investigación
+    # Ver GUÍA DE SUBTÍTULOS INTERNOS arriba — <h4> para 1.1-1.7, <h5> para 1.4.1/1.6.1/1.6.2
+    ("conceptual", 6, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 7.1 Orientador teórico — Orientador teórico
+    ("conceptual", 7, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 8.1 Orientador metodológico — Orientador metodológico
+    # Ver GUÍA DE SUBTÍTULOS INTERNOS arriba — <h4> para 3.1-3.4
+    ("conceptual", 8, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 9.1 Resultados y discusión — Resultados y discusión
+    ("conceptual", 9, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 10.1 Conclusiones — Conclusiones
+    ("conceptual", 10, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 11.1 Bibliografía — Bibliografía
+    ("conceptual", 11, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
 
     # ======================================================================
-    # Inicio del sistema | sin metáfora
+    # ARQUITECTURA TÉCNICA
     # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO ¿Qué ocurre al abrir el sistema? — ¿Qué ocurre al abrir el sistema?
-    # ------------------------------------------------------------------
-    (0,1): dict(
-        cuerpo='''<p>
-                Al abrir el sistema, antes de que puedas empezar a trabajar, ocurren varias verificaciones automáticas en segundo plano:
-            </p>
-            <ul class="lista-relaciones">
-                <li><strong>Auditoría de huérfanos</strong> — si han pasado más de 15 días desde la última revisión, el sistema pregunta si quieres auditar registros que quedaron sin relación completa (Establecimiento, Línea, Proyecto o Tarea faltante).</li>
-                <li><strong>Verificación de subtareas del día</strong> — se muestra una pantalla con las subtareas de hoy y de ayer antes de continuar hacia la Agenda.</li>
-                <li><strong>Copia de respaldo</strong> — se genera una copia de seguridad rotativa mientras trabajas, sin que tengas que hacer nada.</li>
-            </ul>''',
-        nota='''Falta confirmar el detalle exacto de "inicialización de plantillas" mencionado por el autor -- no está documentado todavía si es una verificación automática al abrir, o algo que ocurre solo la primera vez que se instala el sistema. Verificar y actualizar este texto en cuanto se confirme.'''
-    ),
-    # FIN ¿Qué ocurre al abrir el sistema?
-    # ------------------------------------------------------------------
-
-    # ======================================================================
-    # MÓDULO 1 — Establecimientos | Nodos
-    # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 1.1 — ¿Qué es un establecimiento?
-    # ------------------------------------------------------------------
-    (1,1): dict(
-        cuerpo='''
-
-
-<p>
-                Un establecimiento o nodo es un contenedor de información. Constituye el punto de partida en la construcción del sistema. Este registro compila las diferentes instancias con las que se tiene algún tipo de relación sean públicas o privadas, gubernamentales o no gubernamentales. </p>
-<p> 
-En términos técnicos cada registro funciona como un nodo que permite la construcción de una red en expansión al enlazar, cruzar y heredar información relacionada con los otros componentes del sistema sean líneas de trabajo, proyectos, tareas, subtareas, etc.             
-            </p>
-
-
-        ''',
-        nota='''
-
-        '''
-    ),
-    # FIN 1.1
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 1.2 — Crear un establecimiento
-    # ------------------------------------------------------------------
-    (1,2): dict(
-        cuerpo='''
-<p>La creación de un establecimiento o nodo comienza con la creación de un nuevo registro. </p>
-
-        ''',
-        nota='''
-
-        '''
-    ),
-    # FIN 1.2
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 1.3 — Editar información
-    # ------------------------------------------------------------------
-    (1,3): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 1.3
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 1.4 — Relaciones
-    # ------------------------------------------------------------------
-    (1,4): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 1.4
-    # ------------------------------------------------------------------
+    # 1.1 Diseño de archipiélagos del saber — Diseño de archipiélagos del saber
+    # Ver GUÍA DE SUBTÍTULOS INTERNOS arriba — <h4> para 1.1 (panorama de las 4 fases)
+    ("tecnica", 1, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 2.1 Fase de análisis — Fase de análisis
+    # Ver GUÍA DE SUBTÍTULOS INTERNOS arriba — <h4> 1.1.1, <h5> para 1.1.1.1-1.1.1.4
+    ("tecnica", 2, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 3.1 Fase de diseño — Fase de diseño
+    # Ver GUÍA DE SUBTÍTULOS INTERNOS arriba — <h4> 1.2, <h5> 1.2.1/1.2.2, <h6> para los .1-.5 de cada una
+    ("tecnica", 3, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 4.1 Fase de desarrollo — Fase de desarrollo
+    # Ver GUÍA DE SUBTÍTULOS INTERNOS arriba — <h4> 1.3, <h5> 1.3.1/1.3.2
+    ("tecnica", 4, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 5.1 Fase de implementación — Fase de implementación
+    # Ver GUÍA DE SUBTÍTULOS INTERNOS arriba — <h4> 1.4
+    ("tecnica", 5, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 6.1 Conclusiones — Conclusiones
+    ("tecnica", 6, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 7.1 Bibliografía — Bibliografía
+    ("tecnica", 7, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
 
     # ======================================================================
-    # MÓDULO 2 — Líneas de trabajo | Flujos
+    # ARQUITECTURA OPERATIVA
     # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 2.1 — ¿Qué es una línea de trabajo?
-    # ------------------------------------------------------------------
-    (2,1): dict(
-        cuerpo=''' Las líneas de trabajo | flujos abren las posibilidades a la navegación.
-
-        ''',
-        nota='''
-
-        '''
-    ),
-    # FIN 2.1
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 2.2 — Crear una línea de trabajo
-    # ------------------------------------------------------------------
-    (2,2): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 2.2
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 2.3 — Editar información
-    # ------------------------------------------------------------------
-    (2,3): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 2.3
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 2.4 — Relaciones
-    # ------------------------------------------------------------------
-    (2,4): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 2.4
-    # ------------------------------------------------------------------
-
-    # ======================================================================
-    # MÓDULO 3 — Proyectos | Trayectorias
-    # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 3.1 — ¿Qué es un proyecto?
-    # ------------------------------------------------------------------
-    (3,1): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 3.1
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 3.2 — Crear un proyecto
-    # ------------------------------------------------------------------
-    (3,2): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 3.2
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 3.3 — Editar información
-    # ------------------------------------------------------------------
-    (3,3): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 3.3
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 3.4 — Relaciones
-    # ------------------------------------------------------------------
-    (3,4): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 3.4
-    # ------------------------------------------------------------------
-
-    # ======================================================================
-    # MÓDULO 4 — Tareas | Movimientos
-    # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 4.1 — ¿Qué es una tarea?
-    # ------------------------------------------------------------------
-    (4,1): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 4.1
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 4.2 — Crear una tarea
-    # ------------------------------------------------------------------
-    (4,2): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 4.2
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 4.3 — Editar información
-    # ------------------------------------------------------------------
-    (4,3): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 4.3
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 4.4 — Relaciones
-    # ------------------------------------------------------------------
-    (4,4): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 4.4
-    # ------------------------------------------------------------------
-
-    # ======================================================================
-    # MÓDULO 5 — Subtareas | Rutas
-    # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 5.1 — ¿Qué es una subtarea?
-    # ------------------------------------------------------------------
-    (5,1): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 5.1
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 5.2 — Crear una subtarea
-    # ------------------------------------------------------------------
-    (5,2): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 5.2
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 5.3 — Editar información
-    # ------------------------------------------------------------------
-    (5,3): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 5.3
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 5.4 — Relaciones
-    # ------------------------------------------------------------------
-    (5,4): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 5.4
-    # ------------------------------------------------------------------
-
-    # ======================================================================
-    # MÓDULO 6 — Contactos | Vínculos
-    # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 6.1 — ¿Qué es un contacto?
-    # ------------------------------------------------------------------
-    (6,1): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 6.1
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 6.2 — Crear un contacto
-    # ------------------------------------------------------------------
-    (6,2): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 6.2
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 6.3 — Editar información
-    # ------------------------------------------------------------------
-    (6,3): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 6.3
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 6.4 — Relaciones
-    # ------------------------------------------------------------------
-    (6,4): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 6.4
-    # ------------------------------------------------------------------
-
-    # ======================================================================
-    # MÓDULO 7 — Recursos | Repositorios
-    # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 7.1 — ¿Qué es un recurso?
-    # ------------------------------------------------------------------
-    (7,1): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 7.1
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 7.2 — Crear un recurso
-    # ------------------------------------------------------------------
-    (7,2): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 7.2
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 7.3 — Editar información
-    # ------------------------------------------------------------------
-    (7,3): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 7.3
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 7.4 — Relaciones
-    # ------------------------------------------------------------------
-    (7,4): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 7.4
-    # ------------------------------------------------------------------
-
-    # ======================================================================
-    # MÓDULO 8 — Comentarios | Citas
-    # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 8.1 — ¿Qué es un comentario?
-    # ------------------------------------------------------------------
-    (8,1): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 8.1
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 8.2 — Crear un comentario
-    # ------------------------------------------------------------------
-    (8,2): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 8.2
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 8.3 — Editar información
-    # ------------------------------------------------------------------
-    (8,3): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 8.3
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 8.4 — Relaciones
-    # ------------------------------------------------------------------
-    (8,4): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 8.4
-    # ------------------------------------------------------------------
-
-    # ======================================================================
-    # MÓDULO 9 — Campos de saberes | Archipiélagos
-    # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 9.1 — ¿Qué es un campo de saberes?
-    # ------------------------------------------------------------------
-    (9,1): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 9.1
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 9.2 — Crear un campo de saberes
-    # ------------------------------------------------------------------
-    (9,2): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 9.2
-    # ------------------------------------------------------------------
-
-    # ======================================================================
-    # MÓDULO 10 — Revisión de literatura | Cofres
-    # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 10.1 — ¿Qué es una revisión de literatura?
-    # ------------------------------------------------------------------
-    (10,1): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 10.1
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 10.2 — Crear una revisión de literatura
-    # ------------------------------------------------------------------
-    (10,2): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 10.2
-    # ------------------------------------------------------------------
-
-    # ======================================================================
-    # MÓDULO 11 — Ficheros | Mareas
-    # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 11.1 — ¿Qué es un fichero?
-    # ------------------------------------------------------------------
-    (11,1): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 11.1
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # INICIO 11.2 — Ejemplos de uso
-    # ------------------------------------------------------------------
-    (11,2): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 11.2
-    # ------------------------------------------------------------------
-
-    # ======================================================================
-    # MÓDULO 12 — Otros | Cajón de sastre
-    # ======================================================================
-
-    # ------------------------------------------------------------------
-    # INICIO 12.1 — ¿Qué incluye este apartado?
-    # ------------------------------------------------------------------
-    (12,1): dict(
-        cuerpo='''''',
-        nota=''''''
-    ),
-    # FIN 12.1
-    # ------------------------------------------------------------------
-
-
-
-
+    # 1.1 ¿Qué ocurre al abrir el sistema? — Inicio del sistema
+    ("operativa", 1, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 2.1 ¿Qué es la interfaz? — Interfaz
+    ("operativa", 2, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 3.1 ¿Qué son? — Establecimientos
+    ("operativa", 3, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 3.2 Crear y editar — Establecimientos
+    ("operativa", 3, 2): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 4.1 ¿Qué son? — Líneas de trabajo
+    ("operativa", 4, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 4.2 Crear y editar — Líneas de trabajo
+    ("operativa", 4, 2): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 5.1 ¿Qué son? — Proyectos
+    ("operativa", 5, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 5.2 Crear y editar — Proyectos
+    ("operativa", 5, 2): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 6.1 ¿Qué son? — Tareas
+    ("operativa", 6, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 6.2 Crear y editar — Tareas
+    ("operativa", 6, 2): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 7.1 ¿Qué son? — Subtareas
+    ("operativa", 7, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 7.2 Crear y editar — Subtareas
+    ("operativa", 7, 2): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 8.1 ¿Qué son? — Contactos
+    ("operativa", 8, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 8.2 Crear y editar — Contactos
+    ("operativa", 8, 2): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 9.1 ¿Qué son? — Recursos
+    ("operativa", 9, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 9.2 Crear y editar — Recursos
+    ("operativa", 9, 2): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 10.1 ¿Qué son? — Comentarios
+    ("operativa", 10, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 10.2 Crear y editar — Comentarios
+    ("operativa", 10, 2): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 11.1 ¿Qué es un campo de saberes? — Campos de saberes
+    ("operativa", 11, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 11.2 Crear un campo de saberes — Campos de saberes
+    ("operativa", 11, 2): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 12.1 ¿Qué es una revisión de literatura? — Revisión de literatura
+    ("operativa", 12, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 12.2 Crear una revisión de literatura — Revisión de literatura
+    ("operativa", 12, 2): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 13.1 ¿Qué es un fichero? — Ficheros
+    ("operativa", 13, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 13.2 Ejemplos de uso — Ficheros
+    ("operativa", 13, 2): dict(cuerpo='''
+        ''', nota='''
+        '''),
+    # 14.1 ¿Qué incluye este apartado? — Otros
+    ("operativa", 14, 1): dict(cuerpo='''
+        ''', nota='''
+        '''),
 
 }
 
 CONSTRUIDOS = set(CONTENIDO.keys())
-
 
 # ============================================================
 # Fragmentos fijos de plantilla (extraídos del diseño ya aprobado)
@@ -564,7 +524,7 @@ PRE = '''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Das Narrenschiff — 1.1 ¿Qué es un establecimiento?</title>
+<title>Archipiélagos del saber — Guía</title>
 <style>html{background-color:#DDB4A6;}</style>
 <link rel="stylesheet" href="../../css/estilos.css">
 </head>
@@ -572,8 +532,10 @@ PRE = '''<!DOCTYPE html>
 <div class="contenedor">
     <header>
         <div class="titulo">
-            <h1>Das Narrenschiff</h1>
-            <h2>Guía de uso — Cartografía del saber</h2>
+            <h1>Archipiélagos del saber</h1>
+            <h2>Guía — conceptual, técnica y operativa</h2>
+			<h2> Leonel De Gunther D. - Universidad de Sonora </h2>
+			<h2> Departamento de Bellas Artes </h2>
         </div>
 
         <form class="busqueda" role="search">
@@ -589,68 +551,130 @@ POST = '''
     </main>
 
     <footer>
-        <strong>Das Narrenschiff</strong> — Guía de uso · v0.1 · Inicio: julio de 2026
+        <strong>Archipiélagos del saber</strong> — Guía conceptual, técnica y operativa · v0.1 · Inicio: julio de 2026
     </footer>
 </div>
 
+<script>window.PROFUNDIDAD_SITIO = "../../";</script>
+<script src="../../js/busqueda-indice.js"></script>
 <script src="../../js/app.js"></script>
 </body>
 </html>
 '''
 
-def ruta_relativa(desde_modulo, hacia_modulo, hacia_folder, hacia_archivo):
-    """Calcula el href entre dos páginas de módulo (ambas dentro de temas/<folder>/)."""
-    if desde_modulo == hacia_modulo:
+def ruta_relativa(desde_folder, hacia_folder, hacia_archivo):
+    """Calcula el href entre dos páginas de módulo (ambas dentro de temas/<folder>/).
+    Compara CARPETAS, no números de módulo — el número de módulo ya no es
+    único por sí solo (cada arquitectura numera sus módulos desde 1), pero
+    el nombre de carpeta sigue siendo único en todo el sitio."""
+    if desde_folder == hacia_folder:
         return hacia_archivo
     return f"../{hacia_folder}/{hacia_archivo}"
 
-def render_sidebar(activo_num=None, activo_sub=None, es_index=False):
-    partes = ['<aside>\n            <h3>Índice de la guía</h3>\n            <ul>']
-    for m in MODULOS:
-        sin_numero = m.get("sin_numero", False)
-        abierto = ' class="abierto"' if m["num"] == activo_num else ''
-        partes.append(f'                <li{abierto}>')
-        partes.append(f'                    <a href="#" class="modulo-toggle">')
-        if sin_numero:
-            partes.append(f'                        {m["nombre"]}')
-        else:
-            partes.append(f'                        <span class="modulo-num">{m["num"]}.</span> {m["nombre"]}')
+def render_sidebar(activo_arq=None, activo_num=None, activo_sub=None, es_index=False):
+    partes = ['<aside>\n            <h3>Índice de la guía</h3>\n            <ul class="lista-arquitecturas">']
+    desde_folder = None
+    if activo_arq is not None and activo_num is not None:
+        for arq in ARQUITECTURAS:
+            if arq["clave"] == activo_arq:
+                for m in arq["modulos"]:
+                    if m["num"] == activo_num:
+                        desde_folder = m["folder"]
+
+    for arq in ARQUITECTURAS:
+        arq_abierta = ' class="abierto"' if arq["clave"] == activo_arq else ''
+        partes.append(f'                <li{arq_abierta}>')
+        partes.append('                    <a href="#" class="modulo-toggle arquitectura-toggle">')
+        partes.append(f'                        {arq["nombre"]}')
         partes.append('                        <svg class="chevron" viewBox="0 0 512 512"><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>')
         partes.append('                    </a>')
-        partes.append('                    <ul>')
-        for (snum, slug, stitulo) in m["subitems"]:
-            texto = stitulo if sin_numero else f"{m['num']}.{snum} {stitulo}"
-            construido = (m["num"], snum) in CONSTRUIDOS
-            lleno = construido and bool(CONTENIDO[(m["num"], snum)]["cuerpo"].strip())
-            es_activo = (m["num"] == activo_num and snum == activo_sub)
-            clases = []
-            if es_activo: clases.append("activo")
-            if lleno: clases.append("lleno")
-            cls = f' class="{" ".join(clases)}"' if clases else ''
-            archivo = f"{m['num']}-{snum}-{slug}.html"
-            if not construido:
-                partes.append(f'                        <li{cls}><span class="sublink-pendiente">{texto}</span></li>')
-            elif es_index:
-                partes.append(f'                        <li{cls}><a href="temas/{m["folder"]}/{archivo}">{texto}</a></li>')
-            else:
-                href = ruta_relativa(activo_num, m["num"], m["folder"], archivo)
-                partes.append(f'                        <li{cls}><a href="{href}">{texto}</a></li>')
+        partes.append('                    <ul class="lista-modulos">')
+
+        for m in arq["modulos"]:
+            if len(m["subitems"]) == 1:
+                # Módulo de una sola página: enlace directo, sin toggle ni
+                # submenú — evita repetir el mismo título dos veces
+                # ("1. Introducción" seguido de "1.1 Introducción").
+                (snum, slug, stitulo) = m["subitems"][0]
+                clave = (arq["clave"], m["num"], snum)
+                construido = clave in CONSTRUIDOS
+                es_activo = (arq["clave"] == activo_arq and m["num"] == activo_num and snum == activo_sub)
+                cls = ' activo' if es_activo else ''
+                archivo = f"{m['num']}-{snum}-{slug}.html"
+                etiqueta = f'<span class="modulo-num">{m["num"]}.</span> {m["nombre"]}'
+                if not construido:
+                    partes.append(f'                        <li><span class="sublink-pendiente modulo-link-directo{cls}">{etiqueta}</span></li>')
+                elif es_index:
+                    partes.append(f'                        <li><a href="temas/{m["folder"]}/{archivo}" class="modulo-link-directo{cls}">{etiqueta}</a></li>')
+                else:
+                    href = ruta_relativa(desde_folder, m["folder"], archivo)
+                    partes.append(f'                        <li><a href="{href}" class="modulo-link-directo{cls}">{etiqueta}</a></li>')
+                continue
+
+            modulo_abierto = ' class="abierto"' if (arq["clave"] == activo_arq and m["num"] == activo_num) else ''
+            partes.append(f'                        <li{modulo_abierto}>')
+            partes.append('                            <a href="#" class="modulo-toggle">')
+            partes.append(f'                                <span class="modulo-num">{m["num"]}.</span> {m["nombre"]}')
+            partes.append('                                <svg class="chevron" viewBox="0 0 512 512"><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>')
+            partes.append('                            </a>')
+            partes.append('                            <ul class="lista-subitems">')
+
+            for (snum, slug, stitulo) in m["subitems"]:
+                texto = f"{m['num']}.{snum} {stitulo}"
+                clave = (arq["clave"], m["num"], snum)
+                construido = clave in CONSTRUIDOS
+                lleno = construido and bool(CONTENIDO[clave]["cuerpo"].strip())
+                es_activo = (arq["clave"] == activo_arq and m["num"] == activo_num and snum == activo_sub)
+                clases = []
+                if es_activo: clases.append("activo")
+                if lleno: clases.append("lleno")
+                cls = f' class="{" ".join(clases)}"' if clases else ''
+                archivo = f"{m['num']}-{snum}-{slug}.html"
+                if not construido:
+                    partes.append(f'                                <li{cls}><span class="sublink-pendiente">{texto}</span></li>')
+                elif es_index:
+                    partes.append(f'                                <li{cls}><a href="temas/{m["folder"]}/{archivo}">{texto}</a></li>')
+                else:
+                    href = ruta_relativa(desde_folder, m["folder"], archivo)
+                    partes.append(f'                                <li{cls}><a href="{href}">{texto}</a></li>')
+
+            partes.append('                            </ul>')
+            partes.append('                        </li>')
+
         partes.append('                    </ul>')
         partes.append('                </li>')
+
     partes.append('            </ul>\n        </aside>')
     return "\n".join(partes)
 
-def render_pagina_modulo(m, snum, slug, stitulo):
-    datos = CONTENIDO[(m["num"], snum)]
-    sin_numero = m.get("sin_numero", False)
-    prefijo_css_js = "../../"
-    titulo_pagina = stitulo if sin_numero else f"{m['num']}.{snum} {stitulo}"
+def render_pagina_modulo(arq, m, snum, slug, stitulo):
+    datos = CONTENIDO[(arq["clave"], m["num"], snum)]
+    titulo_pagina = f"{m['num']}.{snum} {stitulo}"
     pre = PRE.replace(
         re.search(r'<title>.*?</title>', PRE).group(0),
-        f'<title>Das Narrenschiff — {titulo_pagina}</title>'
+        f'<title>Archipiélagos del saber — {titulo_pagina}</title>'
     )
 
-    sidebar = render_sidebar(activo_num=m["num"], activo_sub=snum)
+    sidebar = render_sidebar(activo_arq=arq["clave"], activo_num=m["num"], activo_sub=snum)
+
+    # Reposicionar el scroll del índice ANTES de que el navegador pinte el
+    # estado inicial (scrollTop=0). Se hace con un <script> en línea, justo
+    # después del <aside>, porque un script externo al final del <body>
+    # (como app.js) corre demasiado tarde: el navegador ya pintó el panel
+    # en su posición inicial durante varios cuadros, y el reposicionamiento
+    # posterior se ve como un salto — confirmado con Playwright (el aside
+    # queda en scrollTop=0 durante ~40ms antes de saltar). Al ejecutarse en
+    # línea durante el parseo, este script corre antes de ese primer pintado.
+    script_scroll_inicial = '''<script>
+(function () {
+    var panelIndice = document.currentScript.previousElementSibling;
+    var activoEnIndice = panelIndice.querySelector('.lista-subitems li.activo, .modulo-link-directo.activo');
+    if (activoEnIndice && activoEnIndice.offsetParent === panelIndice) {
+        var centrado = activoEnIndice.offsetTop - (panelIndice.clientHeight / 2) + (activoEnIndice.offsetHeight / 2);
+        panelIndice.scrollTop = Math.max(0, centrado);
+    }
+})();
+</script>'''
 
     metafora_html = f' <span class="metafora">| {m["metafora"]}</span>' if m["metafora"] else ''
 
@@ -664,14 +688,9 @@ def render_pagina_modulo(m, snum, slug, stitulo):
                 <p>{datos["nota"]}</p>
             </div>'''
 
-    if sin_numero:
-        ruta_migas = f'Inicio &gt; {m["nombre"]}'
-        h2_html = f'<h2>{m["nombre"]}{metafora_html}</h2>'
-        h3_html = f'<h3>{stitulo}</h3>'
-    else:
-        ruta_migas = f'Inicio &gt; {m["nombre"]} &gt; {m["num"]}.{snum}'
-        h2_html = f'<h2>{m["num"]}. {m["nombre"]}{metafora_html}</h2>'
-        h3_html = f'<h3>{m["num"]}.{snum} {stitulo}</h3>'
+    ruta_migas = f'Inicio &gt; {arq["nombre"]} &gt; {m["nombre"]} &gt; {m["num"]}.{snum}'
+    h2_html = f'<h2>{m["num"]}. {m["nombre"]}{metafora_html}</h2>'
+    h3_html = f'<h3>{m["num"]}.{snum} {stitulo}</h3>'
 
     encabezado = f'''<section class="contenido">
             <div class="ruta">{ruta_migas}</div>
@@ -691,7 +710,7 @@ def render_pagina_modulo(m, snum, slug, stitulo):
     subitems = m["subitems"]
     if idx > 0:
         p_num, p_slug, _ = subitems[idx-1]
-        if (m["num"], p_num) in CONSTRUIDOS:
+        if (arq["clave"], m["num"], p_num) in CONSTRUIDOS:
             prev_html = f'<a href="{m["num"]}-{p_num}-{p_slug}.html">← Anterior</a>'
         else:
             prev_html = '<span class="boton-desactivado">← Anterior</span>'
@@ -700,7 +719,7 @@ def render_pagina_modulo(m, snum, slug, stitulo):
 
     if idx < len(subitems) - 1:
         n_num, n_slug, _ = subitems[idx+1]
-        if (m["num"], n_num) in CONSTRUIDOS:
+        if (arq["clave"], m["num"], n_num) in CONSTRUIDOS:
             next_html = f'<a href="{m["num"]}-{n_num}-{n_slug}.html">Siguiente →</a>'
         else:
             next_html = '<span class="boton-desactivado">Siguiente →</span>'
@@ -714,7 +733,7 @@ def render_pagina_modulo(m, snum, slug, stitulo):
             </div>
         </section>'''
 
-    return pre + sidebar + "\n\n        " + encabezado + navegacion + POST
+    return pre + sidebar + script_scroll_inicial + "\n\n        " + encabezado + navegacion + POST
 
 def escribir(path, contenido):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -723,80 +742,165 @@ def escribir(path, contenido):
 
 def generar_todo():
     generados = []
-    for m in MODULOS:
-        for (snum, slug, stitulo) in m["subitems"]:
-            if (m["num"], snum) not in CONSTRUIDOS:
-                continue
-            html = render_pagina_modulo(m, snum, slug, stitulo)
-            archivo = f"{m['num']}-{snum}-{slug}.html"
-            ruta = os.path.join(RAIZ, "temas", m["folder"], archivo)
-            escribir(ruta, html)
-            generados.append(ruta)
+    for arq in ARQUITECTURAS:
+        for m in arq["modulos"]:
+            for (snum, slug, stitulo) in m["subitems"]:
+                if (arq["clave"], m["num"], snum) not in CONSTRUIDOS:
+                    continue
+                html = render_pagina_modulo(arq, m, snum, slug, stitulo)
+                archivo = f"{m['num']}-{snum}-{slug}.html"
+                ruta = os.path.join(RAIZ, "temas", m["folder"], archivo)
+                escribir(ruta, html)
+                generados.append(ruta)
     return generados
+
+def texto_plano(html):
+    """Convierte HTML simple a texto plano, suficiente para indexar búsqueda
+    (no necesita ser perfecto — solo evitar que las etiquetas contaminen la
+    comparación de texto)."""
+    import re as _re
+    sin_tags = _re.sub(r'<[^>]+>', ' ', html)
+    sin_tags = sin_tags.replace('&nbsp;', ' ').replace('&amp;', '&')
+    return _re.sub(r'\s+', ' ', sin_tags).strip()
+
+def generar_indice_busqueda():
+    """Genera js/busqueda-indice.js: un arreglo con título, url (relativa a
+    la raíz del sitio) y texto plano de cada página construida — usado por
+    el buscador para encontrar coincidencias dentro del contenido, no solo
+    en los títulos del índice lateral."""
+    entradas = []
+    for arq in ARQUITECTURAS:
+        for m in arq["modulos"]:
+            for (snum, slug, stitulo) in m["subitems"]:
+                clave = (arq["clave"], m["num"], snum)
+                if clave not in CONSTRUIDOS:
+                    continue
+                datos = CONTENIDO[clave]
+                titulo = f"{m['num']}.{snum} {stitulo}"
+                titulo_completo = f"{titulo} — {arq['nombre']} — {m['nombre']}"
+                archivo = f"{m['num']}-{snum}-{slug}.html"
+                url = f"temas/{m['folder']}/{archivo}"
+                texto = texto_plano(datos["cuerpo"])
+                entradas.append({"titulo": titulo_completo, "url": url, "texto": texto})
+
+    entradas.append({
+        "titulo": "Inicio — Archipiélagos del saber, Guía ",
+        "url": "index.html",
+        "texto": "portada bienvenida archipiélagos del saber índice del manual"
+    })
+
+    def escapar(s):
+        return s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', ' ')
+
+    lineas = ["const SEARCH_INDEX = ["]
+    for e in entradas:
+        lineas.append(
+            '  { "titulo": "' + escapar(e["titulo"]) + '", '
+            '"url": "' + escapar(e["url"]) + '", '
+            '"texto": "' + escapar(e["texto"]) + '" },'
+        )
+    lineas.append("];")
+
+    escribir(os.path.join(RAIZ, "js", "busqueda-indice.js"), "\n".join(lineas))
+    return len(entradas)
 
 def render_index():
     pre = PRE.replace(
         re.search(r'<title>.*?</title>', PRE).group(0),
-        '<title>Das Narrenschiff — Guía de uso</title>'
+        '<title>Archipiélagos del saber — Guía  </title>'
+
     ).replace('href="../../css/estilos.css"', 'href="css/estilos.css"')
 
-    sidebar = render_sidebar(activo_num=None, activo_sub=None, es_index=True)
+    sidebar = render_sidebar(activo_arq=None, activo_num=None, activo_sub=None, es_index=True)
 
-    contenido = '''<section class="contenido">
+    contenido = f'''<section class="contenido">
             <div class="ruta">Inicio</div>
 
             <div class="modulo-encabezado">
-                <h2>Das Narrenschiff — Cartografía del saber</h2>
+                <h2>Archipiélagos del saber — Exploración y diálogo </h2>
             </div>
 
-            <h3>Bienvenid@</h3>
+            <div class="modulo-encabezado">
 
-            <p>
-                Esta cartografía documenta la arquitectura conceptual y técnica del sistema "Das Narrenschiff" (desarrollado con la aplicación FileMaker). Modela un viaje de exploración y diálogo con el saber, sea como logro o producto de la condición humana. Se trata de Un saber paradójico, en el que abundan tanto las certezas como incertidumbres que, en su conjunto, permiten avanzar en el saber. La aplicación toma su nombre de la conocida obra satírica de Sebastian Brant -del mismo nombre (1495). 
+            <h2>Presentación</h2></div>
+
+{epigrafe("Es necesario aprender a navegar en un océano de incertidumbres a través de archipiélagos de certeza [Edgar Morin, 1999, p. 3]", cita_num=1)}
+
+<p>
+"Archipiélagos del saber" modela un viaje de exploración y diálogo con el saber sea como logro o producto de la condición humana. Su configuración y articulación - siempre plural - mostrará las certezas e incertidumbres propias del saber y, también, las trayectorias posibles - siempre creadas por nosotros - para un saber mejor.
+</p>
+
+<p>
+Su nombre abreva de las ideas dispersas y disponibles de Édouard Glissant{cita_nota(2)}, de Sebastian Brant{cita_nota(3)}, de Michell Foucault{cita_nota(4)}, de Sygmund Bauman{cita_nota(5)}, de Robert Castel{cita_nota(6)} y otros más que aquí re-interpretamos como un viaje de exploración y diálogo con las formas de saber.
 </p>
 
 <p>
 
-"Das Narrenschiff" es una "aplicación" para realizar actividades académicas - investigación, docencia o extension - tanto de forma lineal como relacional. Cada módulo del sistema se presenta bajo bajo una lógica formal - establecimiento, líneas de trabajo, proyectos y, otra, metafórica — nodos, flujos, trayectorias —. Esta ultima extiende la comprensión acerca de cómo se relaciona la información entre sí. La imagen 1 muestra la estructura organizacional del sistema: 
-            </p>
+Archipiélagos del saber ofrece una curaduría{cita_nota(7)} para organizar, almacenar, recuperar y aplicar la información en actividades académicas tanto de forma lineal como relacional. Si bien esto genera ya un tipo de organización, las formas de configurar y articular el saber como una forma de elaboración propia agregan procesos creativos, éticos y políticos que el sistema no posee (emergencias){cita_nota(8)}. Más allá de los algoritmos está el gusto sobre un saber, el posicionamiento sobre un saber, el espacio y el tiempo en que se reflexiona sobre un saber, la complicidad objetiva sobre un saber{cita_nota(9)}. Esto amplifica el significado de curaduría.
+
+</p>
+
+ <p>
+ Esta guía documenta la arquitectura conceptual, técnica y operativa del sistema "Archipiélagos del saber" desarrollado con la aplicación FileMaker v19.3. La primera ofrece los presupuestos teóricos y metodológicos que orientaron el desarrollo de la aplicación, la segunda presenta el proceso de diseño, desarrollo e implementación y, la tercera, ofrece una guía de uso.
+</P>
+
+<p>
+Cada módulo del sistema se presenta bajo dos lógicas. Una formal - establecimiento, líneas de trabajo, proyectos, etc., y, otra, metafórica — nodos, flujos, trayectorias, etc. —. La primera mantiene la estructura y función, la segunda extiende la comprensión acerca de cómo se relaciona la información con nuestros propósitos y objetivos de trabajo. Se dirige a mujeres y hombres estudiantes y académicos involucrados en estas actividades. La imagen 1 muestra la estructura organizacional del sistema
+
+</p>
+
+<p>
+
+
+</p>
+
 <figure class="figura">
 <img src="Img/EstOrg.jpg" width="551" height="228" alt="organización y estructura del sistema"/>
 <figcaption><strong>Imagen 1: Estructura | organización del sistema</strong></figcaption>
 </figure>
 
-<p>El desarrollo de "Das Narrenschiff" fue posible gracias a la lectura de manuales, cursos y análisis de código. También a la revisión de literatura y a las conversaciones con las y los colegas, a la lectura atenta de materiales de investigación y de otros materiales que fueron traducidos como memorias auxiliares o guías de apoyo.
+<p>El desarrollo de "Archipiélagos del saber" responde a la necesidad de crear formas organizacionales de información para asistir en los procesos del trabajo académico: investigación y escritura. Esta aplicación constituye un primer acercamiento.
 
  </p>
 
 
 <p>
-Usa el índice de la izquierda para navegar por los 12 módulos. Cada uno se despliega en 6 subtemas: qué es, cómo crearlo, cómo editarlo, sus relaciones con otros módulos y ejemplos de uso.
+Usa el índice de la izquierda para navegar por la guía de uso.
 </p>
 
- <p>
- 
-                <b>Bibliografía</b>
-<ul class="lista-relaciones">
-<li> Ahrens, S. (2020). El método Zettelkasten. Cómo tomar notas de forma eficaz para impulsar la esctitura y el aprendizaje de esutdiantes, académicos y escritores de no ficción (G. Carmona, Trans.). Create Space Independent Publishing Platf. </li>
-<li> Bourdieu, P. (1999/2000). Intelectuales, política y poder (A. Gutiérrez, Trans.; 1a ed.). Eudeba. </li>
-<li>Brant, S. (1998). La nave de los necios. Akal. (Original work published 1495) </li>
-<li> Mills, C. W. (2004). La imaginación sociológica (F. M. Torner, Trans.). Fondo de Cultura Económica. (Original work published 1959) </li>
-<li>Munro, M. (2019). Learn FileMaker Pro 19: The Comprehensive Guide to Building Custom Databases. Apress. </li>
+{bibliografia([
+    "Ahrens, S. (2020). El método Zettelkasten. Cómo tomar notas de forma eficaz para impulsar la esctitura y el aprendizaje de estudiantes, académicos y escritores de no ficción (G. Carmona, Trans.). Create Space Independent Publishing Platf.",
+    "Bunge, M. (1999). Buscar la filosofía en las ciencias sociales (T. Aguilar., Trans.). Fondo de Cultura Económica.",
+    "Lipman, M. (2016). El lugar del pensamiento en la educación (M. Gómez, Trans.; Gómez, Manuela ed.). Octaedro. (Original work published 2003 y 1998)",
+    "Lussault, M. (2015). El hombre espacial. La construcción social del espacio humano (H. Cardoso, Trans.). Amorrortu/editores. (Original work published 2007)",
+    "Mills, C. W. (2004). La imaginación sociológica (F. M. Torner, Trans.). Fondo de Cultura Económica. (Original work published 1959)",
+    "Munro, M. (2019). Learn FileMaker Pro 19: The Comprehensive Guide to Building Custom Databases. Apress.",
+    "Valencia, G. (2007). Entre Cronos y Kayros. Las formas del tiempo sociohistórico. Anthropos.",
+])}
 
-</ul>
-           
-</p>
+{notas_al_pie([
+    "Morin, E. (1999). Los 7 saberes necesarios para la educación del futuro (M. Vallejo-Gómez &amp; F. Girard, Vallejo, Nelson, Trans.). Unesco.",
+    "Glissant, E. d. (2020). Treatise on the whole-world (C. Britton, Trans.). Liverpool University Press.",
+    "Brant, S. (1998). La nave de los necios. Akal. (Original work published 1495)",
+    "Foucault, M. (1998). Historia de la locura en la época clásica I (J. Utrilla, Trans.). Fondo de Cultura Económica. (Original work published 1964)",
+    "Texto de la segunda nota al pie.",
+    "Texto de la segunda nota al pie.",
+    "Bhaskar, M. (2014). La máquina de contenido. Hacia una teoría de la edición desde la imprenta hasta la red digital (R. Rubio, Trans.). Fondo de Cultura Económica. (Original work published 2013.)",
+    "Nos referimos a la idea de que una emergencia surge de las interacciones de un sistema, aunque no forme parte de él.",
+    "Bourdieu, P. (1976/2000). Sociology in question (R. Nice, Trans.). Sage.",
+])}
 
- <p>
-    <div class="nota"> 
+
+ <div class="nota">
                 <strong>Nota de desarrollo</strong>
-                <p>Esta guía está en construcción permanente. Consúltela en <a href="https://leodegunther.github.io/das-narrenschiff-manual/index.html">Cartografía Das Narrenschiff</a></p>
-            </div> 
-</p>
-            
+                <p>Esta guía está en construcción. Consúltela en <a href="https://leodegunther.github.io/das-narrenschiff-manual/index.html"> Archipiélagos del saber</a></p>
+            </div>
+
         </section>'''
 
-    post = POST.replace('src="../../js/app.js"', 'src="js/app.js"')
+    post = POST.replace('src="../../js/app.js"', 'src="js/app.js"') \
+               .replace('src="../../js/busqueda-indice.js"', 'src="js/busqueda-indice.js"') \
+               .replace('window.PROFUNDIDAD_SITIO = "../../";', 'window.PROFUNDIDAD_SITIO = "";')
 
     return pre + sidebar + "\n\n        " + contenido + post
 
@@ -808,3 +912,6 @@ if __name__ == "__main__":
 
     escribir(os.path.join(RAIZ, "index.html"), render_index())
     print("Generado index.html")
+
+    total_indice = generar_indice_busqueda()
+    print(f"Generado js/busqueda-indice.js con {total_indice} páginas indexadas")
