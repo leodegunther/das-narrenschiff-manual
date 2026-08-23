@@ -418,19 +418,19 @@ CONTENIDO = {
 	
 	<ul class="Lista-relaciones">
 	<li> <strong> Inicio de la aplicación </strong>: al iniciar el sistema se solicita el usuario y la clave de acceso</li>	
-	<li> <strong> Auditoria </strong>: cada 15 días, el sistema pregunta si quieres auditar registros que quedaron sin una relación completa (Establecimiento, Línea, Proyecto, Tarea o subtarea faltante)</li>
-	<li> <strong> Copia de respaldo </strong>: durante inicio, el sistema crea una copia de seguridad rotativa (de 1 a 5), cada vez que llega a 5 vuelve a comenzar.</li>
-	<li> <strong> Verificación de instalación</strong>: se verifica la instalación de las guías de escritura. Este proceso ocurre una vez.</li>
-	<li> <strong> Verificación de subtareas del día </strong>: se muestra una pantalla con las subtareas del día o anteriores.</li>
-	<li> <strong> Continuar hacia Agenda  </strong>: para continuar hacia hacia la Agenda, haz clic en el botón [Continuar]</li>
-	
 	</ul>
-	<figure class="figura">
+	
+		<figure class="figura">
 <img src="../../Img/1_1.png" width="551" height="228" alt="Acceso al sistema: Acceso"/>
 <figcaption><strong>Imagen : Acceso al sistema: Acceso</strong></figcaption>
 </figure>
-
-	<figure class="figura">
+	
+	<ul class="Lista-relaciones">
+	
+	<li> <strong> Auditoria </strong>: cada 15 días, el sistema pregunta si quieres auditar registros que quedaron sin una relación completa (Establecimiento, Línea, Proyecto, Tarea o subtarea faltante)</li>
+	</ul>
+	
+		<figure class="figura">
 <img src="../../Img/1_2.png" width="551" height="228" alt="Procesos de verificación automática: auditoría"/>
 <figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: auditoría</strong></figcaption>
 </figure>
@@ -440,21 +440,63 @@ CONTENIDO = {
 <img src="../../Img/1_3.png" width="551" height="228" alt="Procesos de verificación automática: auditoría resultados"/>
 <figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: auditoria resultados</strong></figcaption>
 </figure>
-
-<figure class="figura">
-<img src="../../Img/1_4.png" width="551" height="228" alt="Procesos de verificación automática: Restauración de guiones de escritura"/>
+	
+	<ul class="Lista-relaciones">
+	
+	<li> <strong> Copia de respaldo </strong>: durante inicio, el sistema crea una copia de seguridad rotativa (de 1 a 5), cada vez que llega a 5 vuelve a comenzar.</li>
+	
+	</ul>
+	<figure class="figura">
+<img src="../../Img/1_4.png" width="551" height="228" alt="Procesos de verificación automática: creación de copia de respaldo"/>
+<figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: creación de copia de respaldo</strong></figcaption>
+</figure>
+	
+		<figure class="figura">
+<img src="../../Img/1_4b.png" width="551" height="228" alt="Procesos de verificación automática: creación de copia de respaldo: copia creada"/>
+<figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: creación de copia de respaldo: copia creada</strong></figcaption>
+</figure>
+	
+	
+	<ul class="Lista-relaciones">
+	
+	<li> <strong> Verificación de instalación</strong>: se verifica la instalación de las guías de escritura. Este proceso ocurre una vez.</li>
+	</ul>
+	
+	<figure class="figura">
+<img src="../../Img/1_5.png" width="551" height="228" alt="Procesos de verificación automática: Restauración de guiones de escritura"/>
 <figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: Restauración de guiones de escritura</strong></figcaption>
 </figure>
-
+	
+	<ul class="Lista-relaciones">
+	
+	<li> <strong> Verificación de subtareas del día </strong>: se muestra una pantalla con las subtareas del día o anteriores.</li>
+	
+	</ul>
+	
 <figure class="figura">
-<img src="../../Img/1_5.png" width="551" height="228" alt="Procesos de verificación automática: Subtarea del día"/>
+<img src="../../Img/1_6.png" width="551" height="228" alt="Procesos de verificación automática: Subtarea del día"/>
 <figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: Subtarea del día</strong></figcaption>
 </figure>
-
-<figure class="figura">
-<img src="../../Img/1_6.png" width="551" height="228" alt="Procesos de verificación automática: Continuar a agenda"/>
+	
+	<ul class="Lista-relaciones">
+	
+	<li> <strong> Continuar hacia Agenda  </strong>: para continuar hacia hacia la Agenda, haz clic en el botón [Continuar]</li>
+	</ul>
+	
+	<figure class="figura">
+<img src="../../Img/1_7.png" width="551" height="228" alt="Procesos de verificación automática: Continuar a agenda"/>
 <figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: Continuar a agenda</strong></figcaption>
 </figure>
+	
+	
+
+
+
+
+
+
+
+
 
 
 
