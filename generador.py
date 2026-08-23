@@ -859,6 +859,11 @@ Cada módulo del sistema se presenta bajo dos lógicas. Una formal - establecimi
 <figcaption><strong>Imagen 1: Estructura | organización del sistema</strong></figcaption>
 </figure>
 
+<figure class="figura">
+<img src="Img/age_Arch.png" width="551" height="228" alt="Organización visual interfaz agenda"/>
+<figcaption><strong>Imagen 2: Interfaz: agenda</strong></figcaption>
+</figure>
+
 <p>El desarrollo de "Archipiélagos del saber" responde a la necesidad de crear formas organizacionales de información para asistir en los procesos del trabajo académico: investigación y escritura. Esta aplicación constituye un primer acercamiento.
 
  </p>
