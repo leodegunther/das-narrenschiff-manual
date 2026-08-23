@@ -424,7 +424,7 @@ CONTENIDO = {
 	
 	</ul>
 	<figure class="figura">
-<img src="../../Img/A1_1.png" width="551" height="228" alt="Acceso al sistema: Acceso"/>
+<img src="../../Img/1_1.png" width="551" height="228" alt="Acceso al sistema: Acceso"/>
 <figcaption><strong>Imagen : Acceso al sistema: Acceso</strong></figcaption>
 </figure>
 
@@ -445,7 +445,7 @@ CONTENIDO = {
 </figure>
 
 <figure class="figura">
-<img src="../../Img/1_5" width="551" height="228" alt="Procesos de verificación automática: Subtarea del día"/>
+<img src="../../Img/1_5.png" width="551" height="228" alt="Procesos de verificación automática: Subtarea del día"/>
 <figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: Subtarea del día</strong></figcaption>
 </figure>
 
