@@ -495,7 +495,7 @@ li.abierto > a .chevron { transform: rotate(180deg); }
 
 .lista-relaciones li {
   padding: 10px 16px;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
   background-color: var(--c100);
   border-radius: 8px;
   font-size: 0.98rem;

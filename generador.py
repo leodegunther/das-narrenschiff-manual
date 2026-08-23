@@ -420,7 +420,7 @@ CONTENIDO = {
 	<li> <strong> Auditoria </strong>:cada 15 días, el sistema pregunta si quieres auditar registros que quedaron sin una relación completa (Establecimiento, Línea, Proyecto, Tarea o subtarea faltante)</li>
 	<li> <strong> Copia de respaldo </strong>:durante inicio, el sistema crea una copia de seguridad rotativa (de 1 a 5), cada vez que llega a 5 vuelve a comenzar.</li>
 	<li> <strong> Verificación de subtareas del día </strong>: se muestra una pantalla con las subtareas del día o anteriores.</li>
-	<li> <strong> Continuar hacia Agenda  </strong>: para continuar hacia hacia la Agenda, haz clic en botón [Continuar]</li>
+	<li> <strong> Continuar hacia Agenda  </strong>: para continuar hacia hacia la Agenda, haz clic en el botón [Continuar]</li>
 	
 	</ul>
 	
