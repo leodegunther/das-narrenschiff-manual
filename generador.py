@@ -417,8 +417,10 @@ CONTENIDO = {
 	<p>Cada vez que el sistema inicia se realizan algunas verificaciones automáticas. Solo debes esperar a que el proceso termine. Abajo se enuncian: </p>
 	
 	<ul class="Lista-relaciones">
-	<li> <strong> Auditoria </strong>:cada 15 días, el sistema pregunta si quieres auditar registros que quedaron sin una relación completa (Establecimiento, Línea, Proyecto, Tarea o subtarea faltante)</li>
-	<li> <strong> Copia de respaldo </strong>:durante inicio, el sistema crea una copia de seguridad rotativa (de 1 a 5), cada vez que llega a 5 vuelve a comenzar.</li>
+	<li> <strong> Inicio de la aplicación </strong>: al iniciar el sistema se solicita el usuario y la clave de acceso</li>	
+	<li> <strong> Auditoria </strong>: cada 15 días, el sistema pregunta si quieres auditar registros que quedaron sin una relación completa (Establecimiento, Línea, Proyecto, Tarea o subtarea faltante)</li>
+	<li> <strong> Copia de respaldo </strong>: durante inicio, el sistema crea una copia de seguridad rotativa (de 1 a 5), cada vez que llega a 5 vuelve a comenzar.</li>
+	<li> <strong> Verificación de instalación</strong>: se verifica la instalación de las guías de escritura. Este proceso ocurre una vez.</li>
 	<li> <strong> Verificación de subtareas del día </strong>: se muestra una pantalla con las subtareas del día o anteriores.</li>
 	<li> <strong> Continuar hacia Agenda  </strong>: para continuar hacia hacia la Agenda, haz clic en el botón [Continuar]</li>
 	
@@ -430,13 +432,13 @@ CONTENIDO = {
 
 	<figure class="figura">
 <img src="../../Img/1_2.png" width="551" height="228" alt="Procesos de verificación automática: auditoría"/>
-<figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica</strong></figcaption>
+<figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: auditoría</strong></figcaption>
 </figure>
 
 <figure class="figura">
 
 <img src="../../Img/1_3.png" width="551" height="228" alt="Procesos de verificación automática: auditoría resultados"/>
-<figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: Auditoria resultados</strong></figcaption>
+<figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: auditoria resultados</strong></figcaption>
 </figure>
 
 <figure class="figura">
