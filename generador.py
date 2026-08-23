@@ -424,33 +424,33 @@ CONTENIDO = {
 	
 	</ul>
 	<figure class="figura">
-<img src="../../Img/A1.1.png" width="551" height="228" alt="Acceso al sistema: Acceso"/>
+<img src="../../Img/A1_1.png" width="551" height="228" alt="Acceso al sistema: Acceso"/>
 <figcaption><strong>Imagen : Acceso al sistema: Acceso</strong></figcaption>
 </figure>
 
 	<figure class="figura">
-<img src="../../Img/1.2.png" width="551" height="228" alt="Procesos de verificación automática: auditoría"/>
+<img src="../../Img/1_2.png" width="551" height="228" alt="Procesos de verificación automática: auditoría"/>
 <figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica</strong></figcaption>
 </figure>
 
 <figure class="figura">
 
-<img src="../../Img/1.3.png" width="551" height="228" alt="Procesos de verificación automática: auditoría resultados"/>
+<img src="../../Img/1_3.png" width="551" height="228" alt="Procesos de verificación automática: auditoría resultados"/>
 <figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: Auditoria resultados</strong></figcaption>
 </figure>
 
 <figure class="figura">
-<img src="../../Img/1.4.png" width="551" height="228" alt="Procesos de verificación automática: Restauración de guiones de escritura"/>
+<img src="../../Img/1_4.png" width="551" height="228" alt="Procesos de verificación automática: Restauración de guiones de escritura"/>
 <figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: Restauración de guiones de escritura</strong></figcaption>
 </figure>
 
 <figure class="figura">
-<img src="../../Img/1.5" width="551" height="228" alt="Procesos de verificación automática: Subtarea del día"/>
+<img src="../../Img/1_5" width="551" height="228" alt="Procesos de verificación automática: Subtarea del día"/>
 <figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: Subtarea del día</strong></figcaption>
 </figure>
 
 <figure class="figura">
-<img src="../../Img/1.6.png" width="551" height="228" alt="Procesos de verificación automática: Continuar a agenda"/>
+<img src="../../Img/1_6.png" width="551" height="228" alt="Procesos de verificación automática: Continuar a agenda"/>
 <figcaption><strong>Imagen : Interfaz: Procesos de verificación automatica: Continuar a agenda</strong></figcaption>
 </figure>
 
