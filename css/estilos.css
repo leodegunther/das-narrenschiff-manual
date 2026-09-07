@@ -528,7 +528,7 @@ li.abierto > a .chevron { transform: rotate(180deg); }
    ========================================================================== */
 .figura {
   margin: 24px 0;
-  max-width: 68ch;
+  max-width: 85ch;
 }
 
 .figura img {

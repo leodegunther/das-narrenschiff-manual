@@ -506,6 +506,64 @@ CONTENIDO = {
         '''),
     # 2.1 ¿Qué es la interfaz? — Interfaz
     ("operativa", 2, 1): dict(cuerpo='''
+	<p>La <strong> interfaz </strong> es un mecanismo que permite la comunicación entre el usuario y la aplicación. Se representa a través de mensajes textuales, botones, cuadros de diálogos o ventanas que es su conjunto orientan sobre a) el lugar en que el usuario se encuentra dentro de la aplicación, b) sobre procesos que están ocurriendo y, c) además, permite contruir cursos de accion dentro de ella (navegación). Su diseño compositivo permite una descarga cognitiva a través de una práctica relativamente corta. </p>
+	<p>Abajo se presentan algunos ejemplos </p>
+	
+	<p>
+	La imagen <strong>2.1: Interfaz. Agenda </strong> presenta diferentes botones y cuadros de diálogo para navegar o registrar información dentro de ella (cada botón al colocarse sobre él proporciona información). Así, por ej., la barra horiontal (ver numeral 3) permite navegar a cada uno de los subcomponentes de la aplicación: establecimiento, línes de trabajo, proyectos, etc.; mientras que la barra horizontal (numeral 4), permite desplegar el calendario en sus diferentes formatos. Funcionan con un clic. Al hacer clic en el numeral 5, (cualquier recuadro de fecha del calendario) se despliega una ventana flotante para registrar subtareas (captura de eventos). Más adelante se presentan sus componentes.
+	</p>
+	
+	<figure class="figura">
+<img src="../../Img/2_1.jpg" width="651" height="328" alt="Procesos de verificación automática: Continuar a agenda"/>
+<figcaption><strong>Imagen 2.1. Interfaz. Agenda [pantalla de inicio] </strong></figcaption>
+</figure>
+	
+	<p>
+	La imagen <strong> 2.1.1: Interfaz. Establecimentos | Nodos </strong>. Presenta, al igual que la imagen 2.1, diferentes botones y cuadros de diálogo para navegar o registrar información dentro de ella. El diseño de esta interfaz es similar para los componentes del sistema: líneas de trabajo, proyecto, tareas, subtareas, contactos, recursos y comentarios, de aquí en adelante solo presentaremos los botones que ofrecen nueva información. </p>
+	
+	
+	Los botones del 7 al 18 (descripción en la barra lateral derecha), permiten realizar operaciones habituales: 
+	<ul>
+	<li>
+	(7) borrar un registro. </li>
+	<li>
+	(8) permite navegar hacia la agenda. </li>
+	<li>
+	(9) al hacer clic se realiza una copia de seguriddad. </li> 
+	<li>
+	(10) navegar hacia un listado de establecimientos, líneas de trabajo, etc.</li>
+	<li>
+	(11) mostrar todos los registros (esta es una operación necesaria ya que la aplicación filtra de manera habitual registros en función de su procedencia y oculta otros), con esta operación se vuelven a mostrar todos los registros disponibles. </li>
+	<li>
+	(12) captura de fichas, se activa una ventana flotante para capturar fichas de trabajo (más adelante se presentan sus componentes</li>
+	<li>
+	(13) guias de la aplicación despliega un sitio externo con la guía conceptual, operativa y práctica de la aplicación. </li>
+	<li>
+	(14) las diferentes flechas permiten el desplazamiento entre los registros: (14) primero, (15) anterior, (17) siguiente, (18) último. </li>
+	<li>
+	(16) permite la creación de un nuevo registro. </li>
+	<li>
+	(19) permite introducir texto para buscar dentro de la aplicación. Al escribir en el texto haga clic en la tecla "tab" para activar la búsqueda. (20) es un botón que limpia el espacio de búsqueda. </li>
+	<li>
+	(21) despliega el menú princiapl del sistema. Al hacer clic en alguno de los títulos se navega hacia el subcomponente requerido. Muestra, además, otros desplazamientos: campos de conocimientos, revisión de literatura y ficheros.</li> 
+	<li>
+	(22) Campos autodescriptivos. Ahí se registra la información que se solicita. (para que funcione se debe crear un registro con antelación (botón 15).</li>
+	<li>
+	Al hacer clic en (23) se despliega una ventana flotante, ahí se captura la dirección de internet del establecimiento.</li>
+	<li>(24) se puebla automáticamente con la información que se va capturando.</li> 
+	<li> (25) Activa una ventana flotante para elegir o capturar un contacto.</li>
+	</ul>
+	
+		<figure class="figura">
+<img src="../../Img/2.1.1.jpg" width="651" height="328" alt="Procesos de verificación automática: Continuar a agenda"/>
+<figcaption><strong>Imagen 2.1.1 Interfaz. Establecimientos | Nodos</strong></figcaption>
+</figure>
+
+
+
+
+
+
         ''', nota='''
         '''),
     # 3.1 ¿Qué son? — Establecimientos
